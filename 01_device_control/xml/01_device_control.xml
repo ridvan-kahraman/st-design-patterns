@@ -1,0 +1,1204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="01_device_control.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Plant" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>5700c776-d0c3-4d84-a51c-225da669203e</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Io">
+            <variable name="g_xV101OpenSwitch">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Open Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV101ClosedSwitch">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Closed Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV101Coil">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV102ClosedSwitch">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102 Closed Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV102Coil">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102 Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xD103OpenCoil">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Vent Damper D103 Open Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xD103CloseCoil">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Vent Damper D103 Close Coil</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>3b573974-72f4-46ab-aa7b-d95d84bc8afb</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Field Signals of the Filling Station</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sim">
+            <variable name="g_xEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Active (FALSE on Real Hardware)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_tValveTravel">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#500ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Travel Time Between the Ends</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101Stuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Open Switch Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101CloseStuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Closed Switch Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101OpenSwitchOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Open Switch Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101ClosedSwitchOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Closed Switch Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV102Stuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Closed Switch Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV102ClosedSwitchOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Closed Switch Always Active</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>4241b4b8-5d97-4d31-ad6a-18a5f526f380</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Switch and Fault Injection</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ValveStatus">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Closed" value="0" />
+                      <value name="Opening" value="1" />
+                      <value name="Open" value="2" />
+                      <value name="Closing" value="3" />
+                      <value name="Stopped" value="4" />
+                      <value name="Faulted" value="5" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Closed</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position 0 %</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Opening</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Moving Towards Open</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Open</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position 100 %</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Closing</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Moving Towards Closed</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Stopped</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Between the End Positions Without Motion</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Faulted</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Locked Out by A Fault, Needs Reset</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b92089f8-12fd-467b-9753-40d9316691a6</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Status Derived From the Position Estimate</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ValveFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="TravelTimeout" value="1" />
+                      <value name="SwitchConflict" value="2" />
+                      <value name="UnexpectedMove" value="3" />
+                      <value name="InvalidSetup" value="4" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>TravelTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> End Position Not Confirmed Within the Allowed Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>SwitchConflict</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open and Closed Switch Active Together</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>UnexpectedMove</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> End Switch Lost While the Valve Should Stay There</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>InvalidSetup</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Time Or Timeout Factor Out of Range</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>aeb64d5f-6044-4335-8e7e-4810b160e1be</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Fault Code</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_ValveSetup">
+                <baseType>
+                  <struct>
+                    <variable name="xHasOpenSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open End Switch Installed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHasClosedSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Closed End Switch Installed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHasCloseCoil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Second Coil Drives the Valve Closed (Bistable)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tStroke">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nominal Time for A Full Stroke</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rTimeoutFactor">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.5" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Allowed Stroke Time As A Multiple of tStroke</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ddd431e4-6a1e-4bc8-9e3b-4e4a9206e698</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hardware Description of One Valve</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_ValveActuator" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command: TRUE = Open, FALSE = Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xOpenSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xClosedSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Closed End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_stSetup">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Hardware</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xOpenCoil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open Coil</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xCloseCoil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Close Coil, Bistable Valves Only</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_rPosition">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Estimated Position (0 - 100 %)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eStatus">
+                      <type>
+                        <derived name="EN_ValveStatus" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="EN_ValveStatus.Stopped" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Status</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_ValveFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tNow">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tLast">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rStep">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position Change This Call (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_iDirection">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Direction: 1 Open, -1 Close, 0 None</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_iLastDirection">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Direction of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_iMotion">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Physical Motion for the Estimate: 1 Open, -1 Close, 0 None</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Time Yet</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xSetupValid">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Time and Timeout Factor Valid</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xAtOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open End Confirmed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xAtClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Closed End Confirmed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xAtEnd">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Confirmed at the Open Or Closed End</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xMoving">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Running Towards An Unconfirmed End</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xSwitchConflict">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open and Closed Switch Active Together</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonMove">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Supervision</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xLastOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Off Valve With Position Estimate and Optional End Switches</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Setup Check and Direction From the Command ---
+
+l_xSetupValid := (i_stSetup.tStroke &gt; T#0S) AND (i_stSetup.rTimeoutFactor &gt;= REAL#1.0);
+
+// Nothing Is Driven While Faulted
+IF o_eFault &lt;&gt; EN_ValveFault.None THEN
+	
+	l_iDirection := INT#0;
+	
+ELSIF i_xOpen THEN
+	
+	l_iDirection := INT#1;
+	
+ELSE
+	
+	l_iDirection := -INT#1;
+	
+END_IF
+
+// A Spring Return Valve Closes Whenever Its Coil Is Off
+IF NOT i_stSetup.xHasCloseCoil AND (l_iDirection = INT#0) THEN
+	
+	l_iMotion := -INT#1;
+	
+ELSE
+	
+	l_iMotion := l_iDirection;
+	
+END_IF
+
+
+
+// --- Integrate the Position Over Real Time ---
+
+l_tNow := TIME();
+
+IF l_xFirstCall THEN
+	
+	// Unknown Start Position: Assume the Far End So the First Stroke Is A Full Stroke
+	IF i_xOpen THEN
+		
+		o_rPosition := REAL#0.0;
+		
+	ELSE
+		
+		o_rPosition := REAL#100.0;
+		
+	END_IF
+	
+	l_rStep			:= REAL#0.0;
+	l_xFirstCall	:= FALSE;
+	
+ELSIF l_xSetupValid THEN
+	
+	l_rStep := REAL#100.0 * TIME_TO_REAL(l_tNow - l_tLast) / TIME_TO_REAL(i_stSetup.tStroke);
+	
+ELSE
+	
+	l_rStep := REAL#0.0;
+	
+END_IF
+
+l_tLast		:= l_tNow;
+o_rPosition	:= LIMIT(REAL#0.0, o_rPosition + INT_TO_REAL(l_iMotion) * l_rStep, REAL#100.0);
+
+
+
+// --- Correct the Estimate With the Installed Switches ---
+
+IF i_stSetup.xHasOpenSwitch THEN
+	
+	l_xAtOpen := i_xOpenSwitch;
+	
+	IF l_xAtOpen THEN
+		
+		o_rPosition := REAL#100.0;
+		
+	ELSIF o_rPosition &gt; REAL#99.0 THEN
+		
+		// Hold Just Below Open Until the Switch Confirms
+		o_rPosition := REAL#99.0;
+		
+	END_IF
+	
+ELSE
+	
+	l_xAtOpen := o_rPosition &gt;= REAL#100.0;
+	
+END_IF
+
+IF i_stSetup.xHasClosedSwitch THEN
+	
+	l_xAtClosed := i_xClosedSwitch;
+	
+	IF l_xAtClosed THEN
+		
+		o_rPosition := REAL#0.0;
+		
+	ELSIF o_rPosition &lt; REAL#1.0 THEN
+		
+		// Hold Just Above Closed Until the Switch Confirms
+		o_rPosition := REAL#1.0;
+		
+	END_IF
+	
+ELSE
+	
+	l_xAtClosed := o_rPosition &lt;= REAL#0.0;
+	
+END_IF
+
+
+
+// --- Stroke Supervision and Faults ---
+
+IF l_iDirection = INT#1 THEN
+	
+	l_xMoving := NOT l_xAtOpen;
+	
+ELSIF l_iDirection = -INT#1 THEN
+	
+	l_xMoving := NOT l_xAtClosed;
+	
+ELSE
+	
+	l_xMoving := FALSE;
+	
+END_IF
+
+// A Direction Change Restarts the Supervision Time
+l_tonMove(
+	IN	:= l_xMoving AND (l_iDirection = l_iLastDirection),
+	PT	:= REAL_TO_TIME(TIME_TO_REAL(i_stSetup.tStroke) * i_stSetup.rTimeoutFactor));
+
+l_iLastDirection := l_iDirection;
+
+l_xSwitchConflict	:=	i_stSetup.xHasOpenSwitch	AND
+						i_stSetup.xHasClosedSwitch	AND
+						i_xOpenSwitch				AND
+						i_xClosedSwitch;
+
+// Fault Code, Most Fundamental Fault First
+IF NOT l_xSetupValid THEN
+	
+	o_eFault := EN_ValveFault.InvalidSetup;
+	
+ELSIF l_xSwitchConflict THEN
+	
+	o_eFault := EN_ValveFault.SwitchConflict;
+	
+ELSIF l_tonMove.Q THEN
+	
+	o_eFault := EN_ValveFault.TravelTimeout;
+	
+ELSIF	(i_xOpen = l_xLastOpen)				AND
+		(o_eStatus = EN_ValveStatus.Open)	AND
+		i_stSetup.xHasOpenSwitch			AND
+		NOT i_xOpenSwitch					THEN
+	
+	o_eFault := EN_ValveFault.UnexpectedMove;
+	
+ELSIF	(i_xOpen = l_xLastOpen)				AND
+		(o_eStatus = EN_ValveStatus.Closed)	AND
+		i_stSetup.xHasClosedSwitch			AND
+		NOT i_xClosedSwitch					THEN
+	
+	o_eFault := EN_ValveFault.UnexpectedMove;
+	
+END_IF
+
+// Reset on the Rising Edge, Only When the Cause Is Gone; A Lost Switch Must Be Back First
+l_xAtEnd := l_xAtOpen OR l_xAtClosed;
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+IF	l_rtReset.Q													AND
+	l_xSetupValid												AND
+	NOT l_xSwitchConflict										AND
+	((o_eFault &lt;&gt; EN_ValveFault.UnexpectedMove) OR l_xAtEnd)	THEN
+	
+	o_eFault := EN_ValveFault.None;
+	
+END_IF
+
+l_xLastOpen := i_xOpen;
+
+
+
+// --- Status and Coils ---
+
+IF o_eFault &lt;&gt; EN_ValveFault.None THEN
+	
+	o_eStatus := EN_ValveStatus.Faulted;
+	
+ELSIF l_xAtOpen AND i_xOpen THEN
+	
+	o_eStatus := EN_ValveStatus.Open;
+	
+ELSIF l_xAtClosed AND NOT i_xOpen THEN
+	
+	o_eStatus := EN_ValveStatus.Closed;
+	
+ELSIF l_iDirection = INT#1 THEN
+	
+	o_eStatus := EN_ValveStatus.Opening;
+	
+ELSIF l_iDirection = -INT#1 THEN
+	
+	o_eStatus := EN_ValveStatus.Closing;
+	
+ELSE
+	
+	o_eStatus := EN_ValveStatus.Stopped;
+	
+END_IF
+
+IF i_stSetup.xHasCloseCoil THEN
+	
+	// Bistable: Each Coil Only While Its Stroke Is Running
+	o_xOpenCoil		:= o_eStatus = EN_ValveStatus.Opening;
+	o_xCloseCoil	:= o_eStatus = EN_ValveStatus.Closing;
+	
+ELSE
+	
+	// Spring Return: the Coil Holds the Valve Open
+	o_xOpenCoil		:= l_iDirection = INT#1;
+	o_xCloseCoil	:= FALSE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b1649aed-edd4-48ff-933b-53788e26dc34</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Plant" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="tonV101Open">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Travel to Open</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonV101Close">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Travel to Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonV102Close">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Travel to Closed</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation of the End Switches</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Plant Simulation of the End Switches ---
+
+IF GVL_Sim.g_xEnable THEN
+	
+	// Spring Return Valves Reach Their End After the Travel Time
+	tonV101Open(
+		IN	:= GVL_Io.g_xV101Coil,
+		PT	:= GVL_Sim.g_tValveTravel);
+	
+	tonV101Close(
+		IN	:= NOT GVL_Io.g_xV101Coil,
+		PT	:= GVL_Sim.g_tValveTravel);
+	
+	tonV102Close(
+		IN	:= NOT GVL_Io.g_xV102Coil,
+		PT	:= GVL_Sim.g_tValveTravel);
+	
+	// A Stuck Switch Never Reports Its End, A Switch Stuck Active Always Does
+	GVL_Io.g_xV101OpenSwitch	:=	(tonV101Open.Q AND NOT GVL_Sim.g_xInjectV101Stuck)	OR
+									GVL_Sim.g_xInjectV101OpenSwitchOn;
+	
+	GVL_Io.g_xV101ClosedSwitch	:=	(tonV101Close.Q AND NOT GVL_Sim.g_xInjectV101CloseStuck)	OR
+									GVL_Sim.g_xInjectV101ClosedSwitchOn;
+	
+	GVL_Io.g_xV102ClosedSwitch	:=	(tonV102Close.Q AND NOT GVL_Sim.g_xInjectV102Stuck)	OR
+									GVL_Sim.g_xInjectV102ClosedSwitchOn;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>2e106c56-ca2a-472e-bf26-f45cbef251c2</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbV101">
+                      <type>
+                        <derived name="FB_ValveActuator" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbV102">
+                      <type>
+                        <derived name="FB_ValveActuator" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbD103">
+                      <type>
+                        <derived name="FB_ValveActuator" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Vent Damper D103</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stV101Setup">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <initialValue>
+                        <structValue>
+                          <value member="xHasOpenSwitch">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="xHasClosedSwitch">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="xHasCloseCoil">
+                            <simpleValue value="FALSE" />
+                          </value>
+                          <value member="tStroke">
+                            <simpleValue value="TIME#1s0ms" />
+                          </value>
+                        </structValue>
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Setup</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stV102Setup">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <initialValue>
+                        <structValue>
+                          <value member="xHasOpenSwitch">
+                            <simpleValue value="FALSE" />
+                          </value>
+                          <value member="xHasClosedSwitch">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="xHasCloseCoil">
+                            <simpleValue value="FALSE" />
+                          </value>
+                          <value member="tStroke">
+                            <simpleValue value="TIME#1s0ms" />
+                          </value>
+                        </structValue>
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101: Two Switches, Spring Return</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stD103Setup">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <initialValue>
+                        <structValue>
+                          <value member="xHasOpenSwitch">
+                            <simpleValue value="FALSE" />
+                          </value>
+                          <value member="xHasClosedSwitch">
+                            <simpleValue value="FALSE" />
+                          </value>
+                          <value member="xHasCloseCoil">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="tStroke">
+                            <simpleValue value="TIME#1s0ms" />
+                          </value>
+                        </structValue>
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102: Closed Switch Only</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xFill">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open the Inlet Valve</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDrain">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open the Drain Valve</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xVent">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open the Vent Damper</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset All Faults</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Program ---
+
+fbV101(
+	i_xOpen			:= xFill,
+	i_xOpenSwitch	:= GVL_Io.g_xV101OpenSwitch,
+	i_xClosedSwitch	:= GVL_Io.g_xV101ClosedSwitch,
+	i_xReset		:= xReset,
+	i_stSetup		:= stV101Setup,
+	o_xOpenCoil		=&gt; GVL_Io.g_xV101Coil);
+
+fbV102(
+	i_xOpen			:= xDrain,
+	i_xClosedSwitch	:= GVL_Io.g_xV102ClosedSwitch,
+	i_xReset		:= xReset,
+	i_stSetup		:= stV102Setup,
+	o_xOpenCoil		=&gt; GVL_Io.g_xV102Coil);
+
+fbD103(
+	i_xOpen			:= xVent,
+	i_xReset		:= xReset,
+	i_stSetup		:= stD103Setup,
+	o_xOpenCoil		=&gt; GVL_Io.g_xD103OpenCoil,
+	o_xCloseCoil	=&gt; GVL_Io.g_xD103CloseCoil);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>5ac220d5-ee2c-4f8a-a86d-47fefa3232c8</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="EN_ValveStatus" ObjectId="b92089f8-12fd-467b-9753-40d9316691a6" />
+            <Object Name="EN_ValveFault" ObjectId="aeb64d5f-6044-4335-8e7e-4810b160e1be" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="5700c776-d0c3-4d84-a51c-225da669203e" />
+            <Object Name="ST_ValveSetup" ObjectId="ddd431e4-6a1e-4bc8-9e3b-4e4a9206e698" />
+            <Object Name="FB_ValveActuator" ObjectId="b1649aed-edd4-48ff-933b-53788e26dc34" />
+            <Object Name="GVL_Io" ObjectId="3b573974-72f4-46ab-aa7b-d95d84bc8afb" />
+            <Object Name="PRG_Plant" ObjectId="2e106c56-ca2a-472e-bf26-f45cbef251c2" />
+            <Object Name="PRG_Main" ObjectId="5ac220d5-ee2c-4f8a-a86d-47fefa3232c8" />
+            <Object Name="GVL_Sim" ObjectId="4241b4b8-5d97-4d31-ad6a-18a5f526f380" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

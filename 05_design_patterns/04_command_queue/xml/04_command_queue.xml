@@ -1,0 +1,1226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="04_command_queue.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>6c38ac94-daec-4d8f-a006-92bb76914ea1</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_CommandType">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="OpenValve" value="1" />
+                      <value name="CloseValve" value="2" />
+                      <value name="StartPump" value="3" />
+                      <value name="StopPump" value="4" />
+                      <value name="Wait" value="5" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Empty Entry</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>OpenValve</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open the Inlet Valve</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>CloseValve</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Close the Inlet Valve</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>StartPump</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start the Pump at rParameter Percent</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>StopPump</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Pump</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Wait</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Wait rParameter Seconds</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>dc105ec3-c768-4a09-8133-b01b2946d173</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands the Station Can Execute</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_Command">
+                <baseType>
+                  <struct>
+                    <variable name="eType">
+                      <type>
+                        <derived name="EN_CommandType" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> What to Do</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rParameter">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed (%) Or Wait Time (s)</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>2b8310c0-50e8-4b33-add0-fd61f6449553</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> One Queued Command</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_QueueSlot">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Slot0" value="0" />
+                      <value name="Slot1" value="1" />
+                      <value name="Slot2" value="2" />
+                      <value name="Slot3" value="3" />
+                      <value name="Slot4" value="4" />
+                      <value name="Slot5" value="5" />
+                      <value name="Slot6" value="6" />
+                      <value name="Slot7" value="7" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Slot0</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 0</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot1</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 1</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot2</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 2</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot3</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 3</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot4</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 4</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot5</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 5</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot6</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 6</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Slot7</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Buffer Slot 7</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>9852cdd2-a8db-40c2-812c-5756598a687f</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Slots of the Command Ring Buffer</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_CommandQueue" pouType="functionBlock">
+                <interface>
+                  <localVars constant="true">
+                    <variable name="c_uiSize">
+                      <type>
+                        <UINT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="(ANY_TO_UINT(EN_QueueSlot.Slot7) + UINT#1)" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Queue Capacity</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_rSpeedMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="100.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Pump Speed (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_rWaitMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="60.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Longest Wait (s)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars>
+                    <variable name="l_astBuffer">
+                      <type>
+                        <array>
+                          <dimension lower="EN_QueueSlot.Slot0" upper="EN_QueueSlot.Slot7" />
+                          <baseType>
+                            <derived name="ST_Command" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Queue Entries, Oldest In Slot0 (Empty Entry: eType None)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_uiCount">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Entries In the Queue</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_udiLost">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands Rejected Because the Queue Was Full</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_udiRejected">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands Rejected Because the Parameter Was Out of Range</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> First In First Out Shift Queue of Commands</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- The Queue Has No Cyclic Work, Only Methods ---
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Push" ObjectId="68ca78ac-7802-4507-83e5-4ed26444cf0d">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <inputVars>
+                          <variable name="i_stCommand">
+                            <type>
+                              <derived name="ST_Command" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command to Add</xhtml>
+                            </documentation>
+                          </variable>
+                        </inputVars>
+                        <localVars>
+                          <variable name="l_eSlot">
+                            <type>
+                              <derived name="EN_QueueSlot" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Slot Loop Variable</xhtml>
+                            </documentation>
+                          </variable>
+                          <variable name="l_xParamOk">
+                            <type>
+                              <BOOL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Parameter Inside Its Range</xhtml>
+                            </documentation>
+                          </variable>
+                        </localVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Add A Command at the End, FALSE If Full Or Refused</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Parameter Check at the Door: A Bad Command Never Reaches the Executor ---
+
+CASE i_stCommand.eType OF
+	
+	EN_CommandType.StartPump:
+		
+		l_xParamOk	:=	(i_stCommand.rParameter &gt; REAL#0.0)	AND
+						(i_stCommand.rParameter &lt;= c_rSpeedMax);
+		
+	EN_CommandType.Wait:
+		
+		l_xParamOk	:=	(i_stCommand.rParameter &gt; REAL#0.0)	AND
+						(i_stCommand.rParameter &lt;= c_rWaitMax);
+	
+ELSE
+	
+	// The Other Commands Have No Parameter
+	l_xParamOk := TRUE;
+	
+END_CASE
+
+
+
+// --- Add A Command at the End, FALSE If Full Or Refused ---
+
+Push := FALSE;
+
+IF l_uiCount &gt;= c_uiSize THEN
+	
+	l_udiLost := l_udiLost + UDINT#1;
+	
+ELSIF i_stCommand.eType = EN_CommandType.None THEN
+	
+	// Empty Entry: Nothing to Add
+	Push := FALSE;
+	
+ELSIF NOT l_xParamOk THEN
+	
+	l_udiRejected := l_udiRejected + UDINT#1;
+	
+ELSE
+	
+	// The First Empty Slot Is the End of the Queue
+	FOR l_eSlot := EN_QueueSlot.Slot0 TO EN_QueueSlot.Slot7 DO
+		
+		IF NOT Push AND (l_astBuffer[l_eSlot].eType = EN_CommandType.None) THEN
+			
+			l_astBuffer[l_eSlot]	:= i_stCommand;
+			l_uiCount				:= l_uiCount + UINT#1;
+			Push					:= TRUE;
+			
+		END_IF
+		
+	END_FOR
+	
+END_IF
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Pop" ObjectId="6f77504c-c97a-4c25-80cf-ebf3535330e3">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <outputVars>
+                          <variable name="o_stCommand">
+                            <type>
+                              <derived name="ST_Command" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Oldest Command</xhtml>
+                            </documentation>
+                          </variable>
+                        </outputVars>
+                        <localVars>
+                          <variable name="l_eSlot">
+                            <type>
+                              <derived name="EN_QueueSlot" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Slot Loop Variable</xhtml>
+                            </documentation>
+                          </variable>
+                          <variable name="l_ePrev">
+                            <type>
+                              <derived name="EN_QueueSlot" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Slot One Below the Current Slot</xhtml>
+                            </documentation>
+                          </variable>
+                          <variable name="l_stEmpty">
+                            <type>
+                              <derived name="ST_Command" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Empty Entry (eType None)</xhtml>
+                            </documentation>
+                          </variable>
+                        </localVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Take the Oldest Command, FALSE If Empty</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Take the Oldest Command, FALSE If Empty ---
+
+IF l_uiCount = UINT#0 THEN
+	
+	o_stCommand.eType	:= EN_CommandType.None;
+	Pop					:= FALSE;
+	
+ELSE
+	
+	o_stCommand := l_astBuffer[EN_QueueSlot.Slot0];
+	
+	// Every Other Entry Moves One Slot Down, the Last Slot Becomes Empty
+	FOR l_eSlot := EN_QueueSlot.Slot0 TO EN_QueueSlot.Slot7 DO
+		
+		IF l_eSlot &lt;&gt; EN_QueueSlot.Slot0 THEN
+			
+			l_astBuffer[l_ePrev] := l_astBuffer[l_eSlot];
+			
+		END_IF
+		
+		l_ePrev := l_eSlot;
+		
+	END_FOR
+	
+	l_astBuffer[EN_QueueSlot.Slot7]	:= l_stEmpty;
+	l_uiCount						:= l_uiCount - UINT#1;
+	Pop								:= TRUE;
+	
+END_IF
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Clear" ObjectId="c19529d2-1084-4384-8b07-60f0a33f3ed6">
+                      <interface>
+                        <localVars>
+                          <variable name="l_eSlot">
+                            <type>
+                              <derived name="EN_QueueSlot" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Slot Loop Variable</xhtml>
+                            </documentation>
+                          </variable>
+                          <variable name="l_stEmpty">
+                            <type>
+                              <derived name="ST_Command" />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Empty Entry (eType None)</xhtml>
+                            </documentation>
+                          </variable>
+                        </localVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Remove All Commands</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Remove All Commands ---
+
+FOR l_eSlot := EN_QueueSlot.Slot0 TO EN_QueueSlot.Slot7 DO
+	
+	l_astBuffer[l_eSlot] := l_stEmpty;
+	
+END_FOR
+
+l_uiCount := 0;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="Count" ObjectId="8a1203af-b5d4-4b7e-a161-9f6b6ec7a22f">
+                      <interface>
+                        <returnType>
+                          <UINT />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Number of Queued Commands</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Number of Queued Commands ---
+
+Count := l_uiCount;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="IsFull" ObjectId="63698478-bc9a-4d82-90ac-2e96d3151aec">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Queue Has No Free Place</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Queue Has No Free Place ---
+
+IsFull := l_uiCount &gt;= c_uiSize;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="Lost" ObjectId="1c342a92-14ae-4e67-950c-1108d2946972">
+                      <interface>
+                        <returnType>
+                          <UDINT />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands Rejected Because the Queue Was Full</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Commands Rejected Because the Queue Was Full ---
+
+Lost := l_udiLost;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="FreeSlots" ObjectId="e6b1d5f3-2b00-4bd1-bbab-ccf4186b1cdb">
+                      <interface>
+                        <returnType>
+                          <UINT />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Free Places Left In the Queue</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Free Places Left In the Queue ---
+
+FreeSlots := c_uiSize - l_uiCount;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="Rejected" ObjectId="97fb71e7-ea50-4c6c-b1f2-ee4e57209e1c">
+                      <interface>
+                        <returnType>
+                          <UDINT />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands Rejected Because the Parameter Was Out of Range</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Commands Rejected Because the Parameter Was Out of Range ---
+
+Rejected := l_udiRejected;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>d327bd36-abdb-4c98-9c87-7ba8fa91ed05</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbQueue">
+                      <type>
+                        <derived name="FB_CommandQueue" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command Queue</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbExecutor">
+                      <type>
+                        <derived name="FB_CommandExecutor" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Runs the Queued Commands</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xLoadRecipe">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Queue A Fill Recipe (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStopAll">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Clear the Queue and Stop</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtLoadRecipe">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Edge of Load Recipe</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stCommand">
+                      <type>
+                        <derived name="ST_Command" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command to Push</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiQueued">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands Waiting</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xRecipeRejected">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Last Recipe Did Not Fit In the Queue</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPushCommand">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Push stManualCommand (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPopCommand">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pop One Command Without Running It (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtPushCommand">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Edge of Push Command</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtPopCommand">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Edge of Pop Command</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stManualCommand">
+                      <type>
+                        <derived name="ST_Command" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command to Push by Hand</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xManualPushed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Result of the Last Push by Hand</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xManualPopped">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Result of the Last Pop by Hand</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stPopped">
+                      <type>
+                        <derived name="ST_Command" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command Taken by the Last Pop by Hand</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xInletValve">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve Output</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rPumpSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Speed Output (%)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars constant="true">
+                    <variable name="c_uiRecipeLength">
+                      <type>
+                        <UINT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="5" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands In One Fill Recipe</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Producer: Queue Commands, Here A Small Fill Recipe ---
+
+rtLoadRecipe(
+	CLK	:= xLoadRecipe);
+
+// A Recipe Is Queued Whole Or Not at All, Never Cut Off In the Middle
+IF rtLoadRecipe.Q THEN
+	
+	xRecipeRejected := fbQueue.FreeSlots &lt; c_uiRecipeLength;
+	
+END_IF
+
+IF rtLoadRecipe.Q AND NOT xRecipeRejected THEN
+	
+	stCommand.eType			:= EN_CommandType.OpenValve;
+	stCommand.rParameter	:= 0;
+	
+	fbQueue.Push(
+		i_stCommand	:= stCommand);
+	
+	stCommand.eType			:= EN_CommandType.StartPump;
+	stCommand.rParameter	:= 60;
+	
+	fbQueue.Push(
+		i_stCommand	:= stCommand);
+	
+	stCommand.eType			:= EN_CommandType.Wait;
+	stCommand.rParameter	:= 1;
+	
+	fbQueue.Push(
+		i_stCommand	:= stCommand);
+	
+	stCommand.eType			:= EN_CommandType.StopPump;
+	stCommand.rParameter	:= 0;
+	
+	fbQueue.Push(
+		i_stCommand	:= stCommand);
+	
+	stCommand.eType			:= EN_CommandType.CloseValve;
+	stCommand.rParameter	:= 0;
+	
+	fbQueue.Push(
+		i_stCommand	:= stCommand);
+	
+END_IF
+
+rtPushCommand(
+	CLK	:= xPushCommand);
+
+rtPopCommand(
+	CLK	:= xPopCommand);
+
+IF rtPushCommand.Q THEN
+	
+	xManualPushed := fbQueue.Push(
+		i_stCommand	:= stManualCommand);
+	
+END_IF
+
+IF rtPopCommand.Q THEN
+	
+	xManualPopped := fbQueue.Pop(
+		o_stCommand	=&gt; stPopped);
+	
+END_IF
+
+
+
+// --- Consumer: One Call, the Queue Is Shared Through VAR_IN_OUT ---
+
+fbExecutor(
+	i_xStop			:= xStopAll,
+	io_fbQueue		:= fbQueue,
+	o_xInletValve	=&gt; xInletValve,
+	o_rPumpSpeed	=&gt; rPumpSpeed);
+
+uiQueued := fbQueue.Count;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>78b1fa2d-1474-4d9a-93f1-c5c0bff21849</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_CommandExecutor" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Clear the Queue and Switch Everything Off</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xInletValve">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve Output</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_rPumpSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Speed Output (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xBusy">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Command Is Being Executed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_stActive">
+                      <type>
+                        <derived name="ST_Command" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command Being Executed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiExecuted">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Commands Executed</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <inOutVars>
+                    <variable name="io_fbQueue">
+                      <type>
+                        <derived name="FB_CommandQueue" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Queue Shared With the Producer</xhtml>
+                      </documentation>
+                    </variable>
+                  </inOutVars>
+                  <localVars>
+                    <variable name="l_tonWait">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Timer for the Wait Command</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Consumer: Takes One Command at A Time From the Queue and Runs It</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Stop Clears the Queue and Switches Everything Off ---
+
+IF i_xStop THEN
+	
+	io_fbQueue.Clear();
+	o_xBusy			:= FALSE;
+	o_xInletValve	:= FALSE;
+	o_rPumpSpeed	:= 0;
+	
+END_IF
+
+
+
+// --- Take the Next Command When Idle ---
+
+IF NOT o_xBusy AND NOT i_xStop THEN
+	
+	o_xBusy := io_fbQueue.Pop(
+		o_stCommand	=&gt; o_stActive);
+	
+	// A New Command Restarts the Wait Timer, So Two Wait Commands In A Row Both Wait
+	IF o_xBusy THEN
+		
+		l_tonWait(
+			IN	:= FALSE);
+		
+	END_IF
+	
+END_IF
+
+l_tonWait(
+	IN	:= o_xBusy AND (o_stActive.eType = EN_CommandType.Wait),
+	PT	:= REAL_TO_TIME(o_stActive.rParameter * REAL#1000.0));
+
+
+
+// --- Run the Active Command ---
+
+IF o_xBusy THEN
+	
+	CASE o_stActive.eType OF
+		
+		EN_CommandType.OpenValve:
+			
+			o_xInletValve	:= TRUE;
+			o_xBusy			:= FALSE;
+			
+		EN_CommandType.CloseValve:
+			
+			o_xInletValve	:= FALSE;
+			o_xBusy			:= FALSE;
+			
+		EN_CommandType.StartPump:
+			
+			o_rPumpSpeed	:= o_stActive.rParameter;
+			o_xBusy			:= FALSE;
+			
+		EN_CommandType.StopPump:
+			
+			o_rPumpSpeed	:= 0;
+			o_xBusy			:= FALSE;
+			
+		EN_CommandType.Wait:
+			
+			o_xBusy := NOT l_tonWait.Q;
+		
+	ELSE
+		
+		// Unknown Command: Skip It
+		o_xBusy := FALSE;
+		
+	END_CASE
+	
+	IF NOT o_xBusy THEN
+		
+		o_udiExecuted := o_udiExecuted + UDINT#1;
+		
+	END_IF
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>c3a60027-dd99-484a-874c-bda984878ec6</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="EN_CommandType" ObjectId="dc105ec3-c768-4a09-8133-b01b2946d173" />
+            <Object Name="ST_Command" ObjectId="2b8310c0-50e8-4b33-add0-fd61f6449553" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="6c38ac94-daec-4d8f-a006-92bb76914ea1" />
+            <Object Name="FB_CommandQueue" ObjectId="d327bd36-abdb-4c98-9c87-7ba8fa91ed05">
+              <Object Name="Push" ObjectId="68ca78ac-7802-4507-83e5-4ed26444cf0d" />
+              <Object Name="Pop" ObjectId="6f77504c-c97a-4c25-80cf-ebf3535330e3" />
+              <Object Name="Clear" ObjectId="c19529d2-1084-4384-8b07-60f0a33f3ed6" />
+              <Object Name="Count" ObjectId="8a1203af-b5d4-4b7e-a161-9f6b6ec7a22f" />
+              <Object Name="IsFull" ObjectId="63698478-bc9a-4d82-90ac-2e96d3151aec" />
+              <Object Name="Lost" ObjectId="1c342a92-14ae-4e67-950c-1108d2946972" />
+              <Object Name="FreeSlots" ObjectId="e6b1d5f3-2b00-4bd1-bbab-ccf4186b1cdb" />
+              <Object Name="Rejected" ObjectId="97fb71e7-ea50-4c6c-b1f2-ee4e57209e1c" />
+            </Object>
+            <Object Name="PRG_Main" ObjectId="78b1fa2d-1474-4d9a-93f1-c5c0bff21849" />
+            <Object Name="EN_QueueSlot" ObjectId="9852cdd2-a8db-40c2-812c-5756598a687f" />
+            <Object Name="FB_CommandExecutor" ObjectId="c3a60027-dd99-484a-874c-bda984878ec6" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="03_methods_properties.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>92050a90-22e3-4810-9c1d-c852ff712b8c</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Tank" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Measured Level (0 - 100 %)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xHigh">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Above the High Limit</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_rCapacity">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1000" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Capacity (l), Read and Written Through Capacity</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rHighLimit">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="90" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Limit (%), Read and Written Through HighLimit</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_udiHighCount">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Number of High Level Events</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtHigh">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Level Edge</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Storage Tank With Methods and Properties</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Storage Tank With Methods and Properties ---
+
+o_xHigh := i_rLevel &gt;= l_rHighLimit;
+
+l_rtHigh(
+	CLK	:= o_xHigh);
+
+IF l_rtHigh.Q THEN
+	
+	l_udiHighCount := l_udiHighCount + UDINT#1;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="CanAccept" ObjectId="53bc2d26-1f85-4eb7-9809-299d90ed0b3d">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <inputVars>
+                          <variable name="i_rLitres">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume to Be Delivered (l)</xhtml>
+                            </documentation>
+                          </variable>
+                        </inputVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Check If A Delivery Fits Below the High Limit</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- A Method Can Use Properties of Its Own FB ---
+
+CanAccept := (i_rLitres &gt; REAL#0.0) AND (i_rLitres &lt;= FreeVolume);
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="ResetStatistics" ObjectId="0f88f1b2-1e4d-4830-aa78-28cf38994be2">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Clear the High Level Counter</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Clear the High Level Counter ---
+
+l_udiHighCount := 0;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="Capacity" ObjectId="ad644ea6-e5aa-477a-a0ac-6d9cd3b8b86f">
+                      <interface>
+                        <returnType>
+                          <REAL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Capacity In Litres</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <SetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Reject A Capacity of Zero Or Less ---
+
+IF Capacity &gt; REAL#0.0 THEN
+	
+	l_rCapacity := Capacity;
+	
+END_IF
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </SetAccessor>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Tank Capacity In Litres ---
+
+Capacity := l_rCapacity;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="HighLimit" ObjectId="ba6db0f5-f1a0-42a2-b1c9-d31ed71fa6ea">
+                      <interface>
+                        <returnType>
+                          <REAL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Level Limit In Percent</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <SetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Write High Level Limit In Percent ---
+
+HighLimit		:= LIMIT(REAL#0.0, HighLimit, REAL#100.0);
+l_rHighLimit	:= HighLimit;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </SetAccessor>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read High Level Limit In Percent ---
+
+HighLimit := l_rHighLimit;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="Volume" ObjectId="bad09041-85c9-481b-9c15-e0f22c5411b1">
+                      <interface>
+                        <returnType>
+                          <REAL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Current Volume In Litres</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Current Volume In Litres, Level Limited to 0 - 100 % ---
+
+Volume := l_rCapacity * LIMIT(REAL#0.0, i_rLevel, REAL#100.0) / REAL#100.0;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="FreeVolume" ObjectId="7bf2eeaf-f3ad-467e-b140-343f9339fd60">
+                      <interface>
+                        <returnType>
+                          <REAL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume Left Below the High Limit In Litres</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Volume Left Below the High Limit In Litres, Level Limited to 0 - 100 % ---
+
+FreeVolume := MAX(REAL#0.0, l_rCapacity * (l_rHighLimit - LIMIT(REAL#0.0, i_rLevel, REAL#100.0)) / REAL#100.0);
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="HighCount" ObjectId="44858eb0-9a80-4c5a-819a-a3ee0e4ebaa8">
+                      <interface>
+                        <returnType>
+                          <UDINT />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Number of High Level Events</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Number of High Level Events ---
+
+HighCount := l_udiHighCount;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>80bd68d4-2200-4277-8791-7db10308eb94</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbT100">
+                      <type>
+                        <derived name="FB_Tank" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Storage Tank T100</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="40.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Measured Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rVolume">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume Read Through A Property (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rFreeVolume">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Free Volume Read Through A Property (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="udiHighCount">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Events Read Through A Property</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rDelivery">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="400.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Requested Delivery (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDeliveryOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Delivery Fits, Result of A Method Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xSetCapacity">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Write rNewCapacity Through the Property</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rNewCapacity">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2000.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> New Capacity (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xSetHighLimit">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Write rNewHighLimit Through the Property</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rNewHighLimit">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="80.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> New High Limit (%), the Setter Limits It to 0 - 100</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xResetStats">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Call the ResetStatistics Method</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Property Write: Looks Like An Assignment, Runs the Set Accessor ---
+
+IF xSetCapacity THEN
+	
+	fbT100.Capacity := rNewCapacity;
+	
+END_IF
+
+IF xSetHighLimit THEN
+	
+	fbT100.HighLimit := rNewHighLimit;
+	
+END_IF
+
+IF xResetStats THEN
+	
+	fbT100.ResetStatistics();
+	
+END_IF
+
+fbT100(
+	i_rLevel	:= rLevel);
+
+// Property Reads and A Method Call With A Return Value
+rVolume			:= fbT100.Volume;
+rFreeVolume		:= fbT100.FreeVolume;
+udiHighCount	:= fbT100.HighCount;
+
+xDeliveryOk		:= fbT100.CanAccept(
+	i_rLitres	:= rDelivery);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>44336689-a217-4f83-9c2c-2e9f0ab72727</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="FB_Tank" ObjectId="80bd68d4-2200-4277-8791-7db10308eb94">
+              <Object Name="CanAccept" ObjectId="53bc2d26-1f85-4eb7-9809-299d90ed0b3d" />
+              <Object Name="ResetStatistics" ObjectId="0f88f1b2-1e4d-4830-aa78-28cf38994be2" />
+              <Object Name="Capacity" ObjectId="ad644ea6-e5aa-477a-a0ac-6d9cd3b8b86f" />
+              <Object Name="HighLimit" ObjectId="ba6db0f5-f1a0-42a2-b1c9-d31ed71fa6ea" />
+              <Object Name="Volume" ObjectId="bad09041-85c9-481b-9c15-e0f22c5411b1" />
+              <Object Name="FreeVolume" ObjectId="7bf2eeaf-f3ad-467e-b140-343f9339fd60" />
+              <Object Name="HighCount" ObjectId="44858eb0-9a80-4c5a-819a-a3ee0e4ebaa8" />
+            </Object>
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="92050a90-22e3-4810-9c1d-c852ff712b8c" />
+            <Object Name="PRG_Main" ObjectId="44336689-a217-4f83-9c2c-2e9f0ab72727" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

@@ -1,0 +1,951 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="02_strategy.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Plant" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>cf2e3f4e-73d1-4ff5-bbca-37ca8153754f</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Io">
+            <variable name="g_rTankTemp">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TT101 Tank Temperature (Degrees C), Already Scaled</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xTankTempOk">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TT101 Signal In Range</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rHeaterPower">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> E101 Heater Power (0 - 100 %), 0 = Off</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>3c6c2639-5cb9-42d2-86a4-76791fccda47</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Field Signals of the Tank T100 Heater</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sim">
+            <variable name="g_xEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Active (FALSE on Real Hardware)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rAmbient">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="20.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ambient Temperature (Degrees C)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rHeatGain">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.5" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperature Rise Per Second Per % Heater Power</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rLossRate">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.5" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Heat Loss Per Second Per Degree Above Ambient</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectSignalBad">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TT101 Signal Out of Range</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectHeaterLoss">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Heater Power Has No Effect</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>7c46b8ba-9b48-4a79-a1c6-dfad631ce9a9</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Switch and Fault Injection</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ControlStrategy">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="OnOff" value="1" />
+                      <value name="Proportional" value="2" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Algorithm: Heater Off</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>OnOff</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Off With Hysteresis</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Proportional</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Proportional</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6bbad732-d8fe-44f7-8ba6-e0d941f563cd</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator Selection of the Control Algorithm</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ControllerFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="NoStrategy" value="1" />
+                      <value name="SignalBad" value="2" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>NoStrategy</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Algorithm Assigned</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>SignalBad</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperature Signal Out of Range Or Wire Broken</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>1d6ec0d1-8511-4493-9360-1960cfa4bb47</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Code of the Temperature Controller</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+              <Interface name="I_ControlStrategy" ObjectId="328e925e-14d8-4098-afa5-40a668e70cee">
+                <Methods>
+                  <Method name="Calculate" ObjectId="018c7675-553e-4d96-8783-73b8a5baab22">
+                    <interface>
+                      <returnType>
+                        <REAL />
+                      </returnType>
+                      <inputVars>
+                        <variable name="i_rSetpoint">
+                          <type>
+                            <REAL />
+                          </type>
+                          <documentation>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Setpoint</xhtml>
+                          </documentation>
+                        </variable>
+                        <variable name="i_rActual">
+                          <type>
+                            <REAL />
+                          </type>
+                          <documentation>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actual Value</xhtml>
+                          </documentation>
+                        </variable>
+                      </inputVars>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Output for A Setpoint and An Actual Value</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                </Methods>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Exchangeable Control Algorithm</xhtml>
+                </documentation>
+                <addData />
+              </Interface>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_OnOffStrategy" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_rHysteresis">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Switching Band Around the Setpoint</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="l_xOn">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Present Output State</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_ControlStrategy</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Off Control With Hysteresis</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- The Behaviour Lives In the Calculate Method ---
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Calculate" ObjectId="ca577250-1ec4-4c7e-bd95-d95fe4e67d42">
+                      <interface>
+                        <returnType>
+                          <REAL />
+                        </returnType>
+                        <inputVars>
+                          <variable name="i_rSetpoint">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Setpoint</xhtml>
+                            </documentation>
+                          </variable>
+                          <variable name="i_rActual">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actual Value</xhtml>
+                            </documentation>
+                          </variable>
+                        </inputVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Full Output Below the Band, Zero Above It</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Full Output Below the Band, Zero Above It ---
+
+IF i_rActual &lt; i_rSetpoint - i_rHysteresis / REAL#2.0 THEN
+	
+	l_xOn := TRUE;
+	
+ELSIF i_rActual &gt; i_rSetpoint + i_rHysteresis / REAL#2.0 THEN
+	
+	l_xOn := FALSE;
+	
+END_IF
+
+IF l_xOn THEN
+	
+	Calculate := 100;
+	
+ELSE
+	
+	Calculate := 0;
+	
+END_IF
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>48642891-0059-430a-97cf-3cddf58f68b5</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_ProportionalStrategy" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_rGain">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="10" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Output Percent Per Unit of Error</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_ControlStrategy</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Proportional Control With Output Limits</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- The Behaviour Lives In the Calculate Method ---
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Calculate" ObjectId="7899c793-245d-45dd-87d4-96604eb1b1da">
+                      <interface>
+                        <returnType>
+                          <REAL />
+                        </returnType>
+                        <inputVars>
+                          <variable name="i_rSetpoint">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Setpoint</xhtml>
+                            </documentation>
+                          </variable>
+                          <variable name="i_rActual">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actual Value</xhtml>
+                            </documentation>
+                          </variable>
+                        </inputVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Output Proportional to the Error, Limited to 0 - 100 %</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Output Proportional to the Error, Limited to 0 - 100 % ---
+
+Calculate := LIMIT(REAL#0.0, i_rGain * (i_rSetpoint - i_rActual), REAL#100.0);
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>c533d096-ab58-4fd6-b2d7-ed6f58463ea7</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_TemperatureController" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_iStrategy">
+                      <type>
+                        <derived name="I_ControlStrategy" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Algorithm to Use</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rSetpoint">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperature Setpoint (Degrees C)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rActual">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Measured Temperature (Degrees C)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xSignalOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperature Signal In Range</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Fault (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_rHeaterPower">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Heater Power (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_ControllerFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Latched Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eCause">
+                      <type>
+                        <derived name="EN_ControllerFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Cause Present This Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Controller That Delegates the Algorithm to A Strategy</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Fault Cause, Latch and Reset ---
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+IF i_iStrategy = UDINT#0 THEN
+	
+	l_eCause := EN_ControllerFault.NoStrategy;
+	
+ELSIF NOT i_xSignalOk THEN
+	
+	l_eCause := EN_ControllerFault.SignalBad;
+	
+ELSE
+	
+	l_eCause := EN_ControllerFault.None;
+	
+END_IF
+
+IF		(o_eFault = EN_ControllerFault.None)	AND
+		(l_eCause &lt;&gt; EN_ControllerFault.None)	THEN
+	
+	o_eFault := l_eCause;
+	
+ELSIF l_rtReset.Q AND (l_eCause = EN_ControllerFault.None) THEN
+	
+	o_eFault := EN_ControllerFault.None;
+	
+END_IF
+
+
+
+// --- The Controller Does Not Know Which Algorithm It Runs ---
+
+IF o_eFault &lt;&gt; EN_ControllerFault.None THEN
+	
+	o_rHeaterPower := 0;
+	
+ELSE
+	
+	o_rHeaterPower := i_iStrategy.Calculate(
+		i_rSetpoint	:= i_rSetpoint,
+		i_rActual	:= i_rActual);
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>7de4c1e4-0c7b-4188-8ac9-a9b347c340aa</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbOnOff">
+                      <type>
+                        <derived name="FB_OnOffStrategy" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Off Algorithm</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbProportional">
+                      <type>
+                        <derived name="FB_ProportionalStrategy" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Proportional Algorithm</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbController">
+                      <type>
+                        <derived name="FB_TemperatureController" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank T100 Temperature Controller</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eStrategy">
+                      <type>
+                        <derived name="EN_ControlStrategy" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="EN_ControlStrategy.OnOff" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Selected Algorithm</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rSetpoint">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="60" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperature Setpoint (Degrees C)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Controller Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="iStrategy">
+                      <type>
+                        <derived name="I_ControlStrategy" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Algorithm</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Swap the Algorithm at Runtime Without Touching the Controller ---
+
+CASE eStrategy OF
+	
+	EN_ControlStrategy.OnOff:
+		
+		iStrategy := fbOnOff;
+		
+	EN_ControlStrategy.Proportional:
+		
+		iStrategy := fbProportional;
+	
+ELSE
+	
+	// None Or An Unknown Selection: No Algorithm, the Controller Keeps the Heater Off
+	iStrategy := 0;
+	
+END_CASE
+
+fbController(
+	i_iStrategy		:= iStrategy,
+	i_rSetpoint		:= rSetpoint,
+	i_rActual		:= GVL_Io.g_rTankTemp,
+	i_xSignalOk		:= GVL_Io.g_xTankTempOk,
+	i_xReset		:= xReset,
+	o_rHeaterPower	=&gt; GVL_Io.g_rHeaterPower);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>9fec9c0a-ccd5-45b9-9a5d-0bbcb3e60ae2</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Plant" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="rTemperature">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="20.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulated Tank Temperature (Degrees C)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rHeating">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Heater Power Reaching the Tank (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tNow">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tLastCall">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rDeltaSeconds">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Seconds Since the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Time Yet</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation of the Tank T100 Temperature</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Plant Simulation of the Tank T100 Temperature ---
+
+IF GVL_Sim.g_xEnable THEN
+	
+	tNow := TIME();
+	
+	IF xFirstCall THEN
+		
+		rDeltaSeconds	:= 0;
+		xFirstCall		:= FALSE;
+		
+	ELSE
+		
+		rDeltaSeconds := TIME_TO_REAL(tNow - tLastCall) / REAL#1000.0;
+		
+	END_IF
+	
+	tLastCall := tNow;
+	
+	// A Lost Heater Element Takes No Power
+	IF GVL_Sim.g_xInjectHeaterLoss THEN
+		
+		rHeating := 0;
+		
+	ELSE
+		
+		rHeating := GVL_Io.g_rHeaterPower;
+		
+	END_IF
+	
+	// Heating Minus Heat Loss Towards the Ambient
+	rTemperature	:=	rTemperature	+
+						((GVL_Sim.g_rHeatGain * rHeating) - (GVL_Sim.g_rLossRate * (rTemperature - GVL_Sim.g_rAmbient))) * rDeltaSeconds;
+	
+	GVL_Io.g_rTankTemp		:= rTemperature;
+	GVL_Io.g_xTankTempOk	:= NOT GVL_Sim.g_xInjectSignalBad;
+	
+ELSE
+	
+	// Switched Off: No Time Jump When It Comes Back
+	xFirstCall := TRUE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>df68c901-45fc-419b-a300-22dea1979323</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="I_ControlStrategy" ObjectId="328e925e-14d8-4098-afa5-40a668e70cee">
+              <Object Name="Calculate" ObjectId="018c7675-553e-4d96-8783-73b8a5baab22" />
+            </Object>
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="cf2e3f4e-73d1-4ff5-bbca-37ca8153754f" />
+            <Object Name="FB_OnOffStrategy" ObjectId="48642891-0059-430a-97cf-3cddf58f68b5">
+              <Object Name="Calculate" ObjectId="ca577250-1ec4-4c7e-bd95-d95fe4e67d42" />
+            </Object>
+            <Object Name="FB_ProportionalStrategy" ObjectId="c533d096-ab58-4fd6-b2d7-ed6f58463ea7">
+              <Object Name="Calculate" ObjectId="7899c793-245d-45dd-87d4-96604eb1b1da" />
+            </Object>
+            <Object Name="FB_TemperatureController" ObjectId="7de4c1e4-0c7b-4188-8ac9-a9b347c340aa" />
+            <Object Name="PRG_Main" ObjectId="9fec9c0a-ccd5-45b9-9a5d-0bbcb3e60ae2" />
+            <Object Name="EN_ControlStrategy" ObjectId="6bbad732-d8fe-44f7-8ba6-e0d941f563cd" />
+            <Object Name="EN_ControllerFault" ObjectId="1d6ec0d1-8511-4493-9360-1960cfa4bb47" />
+            <Object Name="GVL_Io" ObjectId="3c6c2639-5cb9-42d2-86a4-76791fccda47" />
+            <Object Name="GVL_Sim" ObjectId="7c46b8ba-9b48-4a79-a1c6-dfad631ce9a9" />
+            <Object Name="PRG_Plant" ObjectId="df68c901-45fc-419b-a300-22dea1979323" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

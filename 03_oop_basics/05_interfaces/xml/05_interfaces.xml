@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="05_interfaces.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>a1672e41-b1c7-47bd-8d1b-c8b0ace5b754</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_DeviceIdx">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Conveyor" value="1" />
+                      <value name="Mixer" value="2" />
+                      <value name="DosingPump" value="3" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Conveyor</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor C301</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Mixer</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M301</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>DosingPump</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dosing Pump P302</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>cbe912b2-dce0-4964-b688-8020f6260c16</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Index In the Station Device List</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+              <Interface name="I_Device" ObjectId="2bccdbe5-ea0f-43d5-bd2f-78790e259cea">
+                <Methods>
+                  <Method name="Start" ObjectId="25dcbcf7-888e-46d7-a51c-645bc9a004e1">
+                    <interface>
+                      <returnType>
+                        <BOOL />
+                      </returnType>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start the Device, Returns FALSE If Not Possible</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                  <Method name="Stop" ObjectId="c55cbc53-4c11-432f-89b8-f386f53c762c">
+                    <interface>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Device</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                </Methods>
+                <Properties>
+                  <Property name="IsRunning" ObjectId="f1d69602-e4eb-4a09-aa2b-e47eb36ecd43">
+                    <interface>
+                      <returnType>
+                        <BOOL />
+                      </returnType>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Running State</xhtml>
+                      </documentation>
+                    </interface>
+                    <GetAccessor />
+                    <addData />
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Running State</xhtml>
+                    </documentation>
+                  </Property>
+                </Properties>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contract Every Station Device Fulfils</xhtml>
+                </documentation>
+                <addData />
+              </Interface>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Conveyor" pouType="functionBlock">
+                <interface>
+                  <outputVars>
+                    <variable name="o_xMotor">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor Motor</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_xRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Running State</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_Device</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Conveyor</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Bottle Conveyor ---
+
+o_xMotor := l_xRunning;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Start" ObjectId="7b69acc0-67a1-4168-aeae-b23d030e7e11">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start the Device</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Start the Device ---
+
+l_xRunning	:= TRUE;
+Start		:= TRUE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Stop" ObjectId="dce1a53b-ff07-4ce2-b61a-94c2484ce61a">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Device</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Stop the Device ---
+
+l_xRunning := FALSE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="IsRunning" ObjectId="4eedd498-5062-4c40-ba67-844f397389b0">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Running State</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Device Running State ---
+
+IsRunning := l_xRunning;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>a486bac7-ec65-4a1d-80c6-e4872f2f240b</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Mixer" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xDoorClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Guard Door Closed</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xMotor">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer Motor</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_xRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Running State</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_Device</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer With Guard Door</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Opening the Door Stops the Mixer ---
+
+IF NOT i_xDoorClosed THEN
+	
+	l_xRunning := FALSE;
+	
+END_IF
+
+o_xMotor := l_xRunning;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Start" ObjectId="65bb93e3-28d1-41d2-8518-af1fb4f98b97">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start the Device</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Refuse to Start With the Door Open ---
+
+l_xRunning	:= i_xDoorClosed;
+Start		:= l_xRunning;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Stop" ObjectId="469575f1-e753-4937-a84e-1dbffbbd773f">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Device</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Stop the Device ---
+
+l_xRunning := FALSE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="IsRunning" ObjectId="1336a700-dd87-441c-80df-c28570cd842f">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Running State</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Device Running State ---
+
+IsRunning := l_xRunning;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ce8244cb-76d3-42ee-aed8-b7d65beafcf5</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_DosingPump" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_rStrokesPerMinute">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="60" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Rate When Running</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_rStrokeRate">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Rate Output</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_xRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Running State</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_Device</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dosing Pump With Fixed Stroke Rate</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Dosing Pump With Fixed Stroke Rate ---
+
+IF l_xRunning THEN
+	
+	o_rStrokeRate := i_rStrokesPerMinute;
+	
+ELSE
+	
+	o_rStrokeRate := 0;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Start" ObjectId="ebd1cb9c-3a38-43d9-bf01-2cea8aca7377">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start the Device</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Start the Device ---
+
+l_xRunning	:= TRUE;
+Start		:= TRUE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Stop" ObjectId="44a8b84a-9248-409e-b2bf-ced65b60b050">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Device</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Stop the Device ---
+
+l_xRunning := FALSE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="IsRunning" ObjectId="be9647d7-120e-403d-9c75-bc87e66f9667">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Running State</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Device Running State ---
+
+IsRunning := l_xRunning;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>7d386727-e1ad-4f24-b860-c0ca315042cd</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FN_CountRunning" pouType="function">
+                <interface>
+                  <returnType>
+                    <UINT />
+                  </returnType>
+                  <inOutVars>
+                    <variable name="io_aiDevices">
+                      <type>
+                        <array>
+                          <dimension lower="EN_DeviceIdx.Conveyor" upper="EN_DeviceIdx.DosingPump" />
+                          <baseType>
+                            <derived name="I_Device" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Devices to Check</xhtml>
+                      </documentation>
+                    </variable>
+                  </inOutVars>
+                  <localVars>
+                    <variable name="l_eDevice">
+                      <type>
+                        <derived name="EN_DeviceIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Loop Variable</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Count Running Devices Through the Interface</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Count Running Devices Through the Interface ---
+
+FN_CountRunning := 0;
+
+// The Function Knows Only the Interface, Not the FB Types
+FOR l_eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
+	
+	IF io_aiDevices[l_eDevice] &lt;&gt; UDINT#0 THEN
+		
+		IF io_aiDevices[l_eDevice].IsRunning THEN
+			
+			FN_CountRunning := FN_CountRunning + UINT#1;
+			
+		END_IF
+		
+	END_IF
+	
+END_FOR
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>e5440ec1-881a-45aa-a58d-e99cb08576e5</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbConveyor">
+                      <type>
+                        <derived name="FB_Conveyor" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor C301</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbMixer">
+                      <type>
+                        <derived name="FB_Mixer" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M301</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbDosing">
+                      <type>
+                        <derived name="FB_DosingPump" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dosing Pump P302</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDoorClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer Guard Door Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="aiDevices">
+                      <type>
+                        <array>
+                          <dimension lower="EN_DeviceIdx.Conveyor" upper="EN_DeviceIdx.DosingPump" />
+                          <baseType>
+                            <derived name="I_Device" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Devices Seen Through the Interface</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eDevice">
+                      <type>
+                        <derived name="EN_DeviceIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Loop Variable</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiRunning">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Devices Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiRefused">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Devices That Refused to Start</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStartAll">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start All Devices</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStopAll">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop All Devices</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtStartAll">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Edge of Start All</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtStopAll">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Edge of Stop All</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Cyclic Calls First: the Methods Below See This Cycle's Inputs ---
+
+fbConveyor();
+
+fbMixer(
+	i_xDoorClosed	:= xDoorClosed);
+
+fbDosing();
+
+
+
+// --- An FB Instance Converts to Its Interface by Plain Assignment ---
+
+aiDevices[EN_DeviceIdx.Conveyor]	:= fbConveyor;
+aiDevices[EN_DeviceIdx.Mixer]		:= fbMixer;
+aiDevices[EN_DeviceIdx.DosingPump]	:= fbDosing;
+
+rtStartAll(
+	CLK	:= xStartAll);
+
+rtStopAll(
+	CLK	:= xStopAll);
+
+IF rtStartAll.Q THEN
+	
+	uiRefused := 0;
+	
+	FOR eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
+		
+		IF NOT aiDevices[eDevice].Start() THEN
+			
+			uiRefused := uiRefused + UINT#1;
+			
+		END_IF
+		
+	END_FOR
+	
+END_IF
+
+IF rtStopAll.Q THEN
+	
+	FOR eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
+		
+		aiDevices[eDevice].Stop();
+		
+	END_FOR
+	
+END_IF
+
+uiRunning := FN_CountRunning(
+	io_aiDevices	:= aiDevices);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>4e8970a6-6b4a-4b90-87e7-fc9b66eff993</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="I_Device" ObjectId="2bccdbe5-ea0f-43d5-bd2f-78790e259cea">
+              <Object Name="Start" ObjectId="25dcbcf7-888e-46d7-a51c-645bc9a004e1" />
+              <Object Name="Stop" ObjectId="c55cbc53-4c11-432f-89b8-f386f53c762c" />
+              <Object Name="IsRunning" ObjectId="f1d69602-e4eb-4a09-aa2b-e47eb36ecd43" />
+            </Object>
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="a1672e41-b1c7-47bd-8d1b-c8b0ace5b754" />
+            <Object Name="FB_Conveyor" ObjectId="a486bac7-ec65-4a1d-80c6-e4872f2f240b">
+              <Object Name="Start" ObjectId="7b69acc0-67a1-4168-aeae-b23d030e7e11" />
+              <Object Name="Stop" ObjectId="dce1a53b-ff07-4ce2-b61a-94c2484ce61a" />
+              <Object Name="IsRunning" ObjectId="4eedd498-5062-4c40-ba67-844f397389b0" />
+            </Object>
+            <Object Name="FB_Mixer" ObjectId="ce8244cb-76d3-42ee-aed8-b7d65beafcf5">
+              <Object Name="Start" ObjectId="65bb93e3-28d1-41d2-8518-af1fb4f98b97" />
+              <Object Name="Stop" ObjectId="469575f1-e753-4937-a84e-1dbffbbd773f" />
+              <Object Name="IsRunning" ObjectId="1336a700-dd87-441c-80df-c28570cd842f" />
+            </Object>
+            <Object Name="FB_DosingPump" ObjectId="7d386727-e1ad-4f24-b860-c0ca315042cd">
+              <Object Name="Start" ObjectId="ebd1cb9c-3a38-43d9-bf01-2cea8aca7377" />
+              <Object Name="Stop" ObjectId="44a8b84a-9248-409e-b2bf-ced65b60b050" />
+              <Object Name="IsRunning" ObjectId="be9647d7-120e-403d-9c75-bc87e66f9667" />
+            </Object>
+            <Object Name="FN_CountRunning" ObjectId="e5440ec1-881a-45aa-a58d-e99cb08576e5" />
+            <Object Name="PRG_Main" ObjectId="4e8970a6-6b4a-4b90-87e7-fc9b66eff993" />
+            <Object Name="EN_DeviceIdx" ObjectId="cbe912b2-dce0-4964-b688-8020f6260c16" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

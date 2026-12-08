@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="01_encapsulation.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>a18a65b4-0fef-464e-918d-f6beace7a782</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_FlowTotalizer" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Count While TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rFlowRate">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Flow Rate (l/min)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Batch Volume</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_lrBatchVolume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume Since Last Reset (l), Copy of the Private Sum</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_lrTotalVolume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume Since Start, Never Reset (l), Copy of the Private Sum</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_lrBatchVolume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Private Batch Sum (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_lrTotalVolume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Private Total Sum (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tLastCall">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> System Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tElapsed">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Since the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_lrIncrement">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume Added In This Call (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Yet</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Flow Totalizer With Private State</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- The Caller Only Sees Inputs and Outputs; Timing and Sums Stay Inside ---
+
+l_tElapsed	:= TIME() - l_tLastCall;
+l_tLastCall	:= TIME();
+
+IF l_xFirstCall THEN
+	
+	l_tElapsed		:= T#0MS;
+	l_xFirstCall	:= FALSE;
+	
+END_IF
+
+// LREAL Sums: A REAL Total Stops Growing Once the Increment Falls Below Its Resolution
+IF i_xEnable AND (i_rFlowRate &gt; REAL#0.0) THEN
+	
+	l_lrIncrement	:= REAL_TO_LREAL(i_rFlowRate) * TIME_TO_LREAL(l_tElapsed) / LREAL#60000.0;
+	l_lrBatchVolume	:= l_lrBatchVolume + l_lrIncrement;
+	l_lrTotalVolume	:= l_lrTotalVolume + l_lrIncrement;
+	
+END_IF
+
+IF i_xReset THEN
+	
+	l_lrBatchVolume := LREAL#0.0;
+	
+END_IF
+
+
+
+// --- Outputs Are Copies of the Private Sums ---
+
+o_lrBatchVolume	:= l_lrBatchVolume;
+o_lrTotalVolume	:= l_lrTotalVolume;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>5b77e1c3-6ee4-46e8-b8e5-491c129bc7e8</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars retain="true">
+                    <variable name="fbFT101">
+                      <type>
+                        <derived name="FB_FlowTotalizer" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Totalizer Filling Line 1</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbFT102">
+                      <type>
+                        <derived name="FB_FlowTotalizer" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Totalizer Filling Line 2</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars>
+                    <variable name="xLine1Running">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Line 1 Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xLine2Running">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Line 2 Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rLine1Flow">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="120.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Line 1 Flow (l/min)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rLine2Flow">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="60.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Line 2 Flow (l/min)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xResetBatches">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Both Batch Volumes</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lrLine1Batch">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Line 1 Batch Volume (l)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lrLine2Batch">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Line 2 Batch Volume (l)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Two Instances of One FB: Each Keeps Its Own Hidden State ---
+
+fbFT101(
+	i_xEnable		:= xLine1Running,
+	i_rFlowRate		:= rLine1Flow,
+	i_xReset		:= xResetBatches,
+	o_lrBatchVolume	=&gt; lrLine1Batch);
+
+fbFT102(
+	i_xEnable		:= xLine2Running,
+	i_rFlowRate		:= rLine2Flow,
+	i_xReset		:= xResetBatches,
+	o_lrBatchVolume	=&gt; lrLine2Batch);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>2215c7b3-9a60-42d0-92b3-38f78c437b92</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="FB_FlowTotalizer" ObjectId="5b77e1c3-6ee4-46e8-b8e5-491c129bc7e8" />
+            <Object Name="PRG_Main" ObjectId="2215c7b3-9a60-42d0-92b3-38f78c437b92" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="a18a65b4-0fef-464e-918d-f6beace7a782" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

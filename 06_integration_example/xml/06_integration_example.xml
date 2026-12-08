@@ -1,0 +1,4489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="06_integration_example.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Plant" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>8390f245-4fb3-4c82-80a6-475b058de758</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Alarms" constant="true">
+            <variable name="c_eFirstAlarm">
+              <type>
+                <derived name="EN_AlarmIdx" />
+              </type>
+              <initialValue>
+                <simpleValue value="EN_AlarmIdx.LevelHigh" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> First Alarm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_eLastAlarm">
+              <type>
+                <derived name="EN_AlarmIdx" />
+              </type>
+              <initialValue>
+                <simpleValue value="EN_AlarmIdx.PumpSetupInvalid" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Last Alarm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_astAlarmTable">
+              <type>
+                <array>
+                  <dimension lower="EN_AlarmIdx.LevelHigh" upper="EN_AlarmIdx.PumpSetupInvalid" />
+                  <baseType>
+                    <derived name="ST_AlarmDefinition" />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Tank T100 Level High'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Warning" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="FALSE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Tank T100 Float Switch High High'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Feed Pump P101 Overload'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Level Transmitter LT101 Signal Bad'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Inlet Valve V101 Fault'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Emergency Stop Pressed'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Fill Station Step Timeout'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Drain Valve V102 Fault'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                  <value>
+                    <structValue>
+                      <value member="sText">
+                        <simpleValue value="'Feed Pump P101 Setup Invalid'" />
+                      </value>
+                      <value member="eClass">
+                        <simpleValue value="EN_AlarmClass.Fault" />
+                      </value>
+                      <value member="xLatching">
+                        <simpleValue value="TRUE" />
+                      </value>
+                    </structValue>
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Table</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>d664597f-97b3-4ab2-b77d-2d50267619f5</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Table of the Filling Station</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Io">
+            <variable name="g_iLevelRaw">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Level Transmitter, 0 - 27648</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLevelBelowHighHigh">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSHH101 Float Switch, Independent; TRUE = Below High High</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPumpOverloadOk">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Overload Relay; TRUE = Not Tripped</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEmergencyStopOk">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Circuit; TRUE = Not Pressed</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV101OpenSwitch">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Open Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV101ClosedSwitch">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Closed Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV101Coil">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV102ClosedSwitch">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102 Closed Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xV102Coil">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102 Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rP101Speed">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Speed Reference (%)</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>d8bed54d-0c15-4adc-ace3-9d6d3ee0793e</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Field Signals of the Filling Station</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Hmi">
+            <variable name="g_stCmd">
+              <type>
+                <derived name="ST_FillStationCmd" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator Commands (Written by the HMI)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_stStatus">
+              <type>
+                <derived name="ST_FillStationStatus" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Status (Written by PRG_Main)</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>eecb22e7-4e17-4d94-9c6c-dd4be51f46c5</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator Commands and Status of the Fill Station</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sim">
+            <variable name="g_xEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Active (FALSE on Real Hardware)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_tValveTravel">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#500ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Travel Time Between the Ends</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectOverload">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Trip the P101 Overload Relay</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectEmergencyStop">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Press the Emergency Stop</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectHighHigh">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Trip the LSHH101 Float Switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectLevelWireBreak">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive LT101 Below Its Range</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectLevelHigh">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Reads 90 % (Level High Warning)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101Stuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Open Switch Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101CloseStuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Closed Switch Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV102Stuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Closed Switch Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101OpenSwitchOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Open Switch Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV101ClosedSwitchOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Closed Switch Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectV102ClosedSwitchOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Closed Switch Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectNoInflow">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Runs, Level Does Not Rise</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectDrainBlocked">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Open, Level Does Not Fall</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>ad65f0d0-b480-4fd1-bccb-8260454e6876</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Switch and Fault Injection</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ValveStatus">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Closed" value="0" />
+                      <value name="Opening" value="1" />
+                      <value name="Open" value="2" />
+                      <value name="Closing" value="3" />
+                      <value name="Stopped" value="4" />
+                      <value name="Faulted" value="5" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Closed</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position 0 %</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Opening</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Moving Towards Open</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Open</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position 100 %</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Closing</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Moving Towards Closed</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Stopped</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Between the End Positions Without Motion</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Faulted</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Locked Out by A Fault, Needs Reset</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>fd458343-0b6f-4c26-8dda-14e227f12540</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Status Derived From the Position Estimate</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ValveFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="TravelTimeout" value="1" />
+                      <value name="SwitchConflict" value="2" />
+                      <value name="UnexpectedMove" value="3" />
+                      <value name="InvalidSetup" value="4" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>TravelTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> End Position Not Confirmed Within the Allowed Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>SwitchConflict</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open and Closed Switch Active Together</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>UnexpectedMove</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> End Switch Lost While the Valve Should Stay There</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>InvalidSetup</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Time Or Timeout Factor Out of Range</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>29ddb46a-0cbe-4893-9c0c-7ea5063098be</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Fault Code</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_ValveSetup">
+                <baseType>
+                  <struct>
+                    <variable name="xHasOpenSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open End Switch Installed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHasClosedSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Closed End Switch Installed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHasCloseCoil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Second Coil Drives the Valve Closed (Bistable)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tStroke">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nominal Time for A Full Stroke</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rTimeoutFactor">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.5" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Allowed Stroke Time As A Multiple of tStroke</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>09dd2fd2-b39f-4d4b-8f1a-2a70d71e963c</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hardware Description of One Valve</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_AlarmClass">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Info" value="1" />
+                      <value name="Warning" value="2" />
+                      <value name="Fault" value="3" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Info</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Message Only</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Warning</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator Should React</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Process Stopped</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>032e437b-a55e-4f16-980f-5e69f7fb940c</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Priority Class</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_AlarmDefinition">
+                <baseType>
+                  <struct>
+                    <variable name="sText">
+                      <type>
+                        <string length="60" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Text</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eClass">
+                      <type>
+                        <derived name="EN_AlarmClass" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Priority Class</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xLatching">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stays Active Until Acknowledged</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>465e8656-6022-432c-867e-b1ddfac56698</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Static Data of One Alarm</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_AlarmStatus">
+                <baseType>
+                  <struct>
+                    <variable name="xActive">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Active</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xUnacknowledged">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Waiting for Acknowledge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="udiOccurrences">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Number of Times Raised</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>607888d5-260f-42c0-8e86-d40823496279</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Runtime Data of One Alarm</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_FillStationState">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Idle" value="0" />
+                      <value name="OpenInlet" value="10" />
+                      <value name="Filling" value="20" />
+                      <value name="CloseInlet" value="30" />
+                      <value name="Draining" value="40" />
+                      <value name="Done" value="50" />
+                      <value name="Holding" value="60" />
+                      <value name="Held" value="65" />
+                      <value name="Stopping" value="70" />
+                      <value name="Fault" value="90" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Idle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Waiting for Start, All Outputs Off</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>OpenInlet</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open V101, Wait for Open Feedback</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Filling</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Runs Until the Batch Level</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>CloseInlet</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Ramps Down, Then V101 Closes</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Draining</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Open Until the Tank Is Empty</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Done</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Finished, Waiting for the Next Start</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Holding</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Ramps Down, Then V101 and V102 Close</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Held</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Paused, Waiting for Resume Or Stop</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Stopping</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Aborted: Pump Ramps Down, Valves Close</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Alarm Or Step Timeout, Waiting for Reset</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>f806715b-6db6-4cb1-95c6-860fff4a75b9</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> States of the Fill Station</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_AlarmIdx">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="LevelHigh" value="1" />
+                      <value name="FloatSwitchHighHigh" value="2" />
+                      <value name="PumpOverload" value="3" />
+                      <value name="LevelSignalBad" value="4" />
+                      <value name="V101Fault" value="5" />
+                      <value name="EmergencyStop" value="6" />
+                      <value name="StepTimeout" value="7" />
+                      <value name="V102Fault" value="8" />
+                      <value name="PumpSetupInvalid" value="9" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Alarm (Empty List Slot)</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>LevelHigh</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank T100 Level High</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>FloatSwitchHighHigh</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank T100 Float Switch High High</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>PumpOverload</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Overload</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>LevelSignalBad</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Transmitter LT101 Signal Bad</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>V101Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101 Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>EmergencyStop</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Pressed</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>StepTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Station Step Timeout</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>V102Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102 Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>PumpSetupInvalid</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Setup Invalid</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>eeb108bf-caa0-4b6d-8156-73c676b15304</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Numbers, In the Order of the Alarm Table</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_OperatingMode">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Auto" value="0" />
+                      <value name="Manual" value="1" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Auto</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batches Run From Start Commands</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Manual</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Devices Run One by One From the HMI, Only In Idle Or Done</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b000096e-e3bd-4f39-b26d-0336757e5d29</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operating Mode of the Fill Station</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_AnalogFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="InvalidRange" value="1" />
+                      <value name="UnderRange" value="2" />
+                      <value name="OverRange" value="3" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>InvalidRange</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Range Not Valid (Max Not Above Min)</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>UnderRange</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Below Range Low (Wire Break)</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>OverRange</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Above Range High</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>a5874364-5ab0-4d68-9051-6fa2e47d592c</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Analog Input Fault Code</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_PumpFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="InvalidSetup" value="1" />
+                      <value name="Overload" value="2" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>InvalidSetup</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramp Rate Not Above Zero</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Overload</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Overload Relay Tripped</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>95f3962d-f1b5-4d9e-a0a3-ed1b3437beee</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Fault Code</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_PumpSetup">
+                <baseType>
+                  <struct>
+                    <variable name="rRateUp">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="40.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Rise Rate (% Per Second)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rRateDown">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="80.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Fall Rate (% Per Second)</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>c64da0d4-b878-47e4-bb11-09f74df19a0f</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hardware Description of One Pump</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_FillStationCfg">
+                <baseType>
+                  <struct>
+                    <variable name="tOpenInletTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#3s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In OpenInlet</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tFillingTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#20s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In Filling</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tCloseInletTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#5s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In CloseInlet</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tDrainingTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#15s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In Draining</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tHoldingTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#5s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In Holding</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tStoppingTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#5s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In Stopping</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rEmptyLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Draining Ends Below This Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stPump">
+                      <type>
+                        <derived name="ST_PumpSetup" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Ramp Rates</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stV101">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <initialValue>
+                        <structValue>
+                          <value member="xHasOpenSwitch">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="xHasClosedSwitch">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="tStroke">
+                            <simpleValue value="TIME#1s0ms" />
+                          </value>
+                        </structValue>
+                      </initialValue>
+                    </variable>
+                    <variable name="stV102">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <initialValue>
+                        <structValue>
+                          <value member="xHasOpenSwitch">
+                            <simpleValue value="FALSE" />
+                          </value>
+                          <value member="xHasClosedSwitch">
+                            <simpleValue value="TRUE" />
+                          </value>
+                          <value member="tStroke">
+                            <simpleValue value="TIME#1s0ms" />
+                          </value>
+                        </structValue>
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101: Two Switches, Spring Return</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>a36ba527-01c4-4d5a-876b-3890694ed8d1</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Configuration of the Fill Station</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_FillStationCmd">
+                <baseType>
+                  <struct>
+                    <variable name="eMode">
+                      <type>
+                        <derived name="EN_OperatingMode" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Requested Operating Mode</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start A Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHold">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold the Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xResume">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Resume the Held Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop and Abort the Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Acknowledge Alarms and Reset Faults (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xManualV101Open">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual: Open V101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xManualV102Open">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual: Open V102</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xManualPumpRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual: Run P101 (Needs Manual V101 Open)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rBatchLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="70.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level to Fill to (%, Limited to 5 - 80)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rPumpSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="80.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Speed Setpoint (%, Limited to 0 - 100)</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6a5213be-97e9-4711-8f02-618f4ddbf343</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator Commands to the Fill Station</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_FillStationStatus">
+                <baseType>
+                  <struct>
+                    <variable name="eMode">
+                      <type>
+                        <derived name="EN_OperatingMode" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Accepted Operating Mode</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eState">
+                      <type>
+                        <derived name="EN_FillStationState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rP101Speed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Speed Reference (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eV101Status">
+                      <type>
+                        <derived name="EN_ValveStatus" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Status</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eV102Status">
+                      <type>
+                        <derived name="EN_ValveStatus" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Status</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eV101Fault">
+                      <type>
+                        <derived name="EN_ValveFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eV102Fault">
+                      <type>
+                        <derived name="EN_ValveFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="ePumpFault">
+                      <type>
+                        <derived name="EN_PumpFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eLevelFault">
+                      <type>
+                        <derived name="EN_AnalogFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xLevelBelowHighHigh">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSHH101 Not Tripped</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eTimeoutState">
+                      <type>
+                        <derived name="EN_FillStationState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State That Timed Out (Idle = None)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="udiBatches">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Finished Batches</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="udiAborted">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batches Stopped by the Operator</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xReadyToStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Accepted Now (V102 Closed, No Fault, Auto)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eTopAlarm">
+                      <type>
+                        <derived name="EN_AlarmIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Priority Active Alarm (None = No Alarm)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiActiveAlarms">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Alarms</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiUnackedAlarms">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Unacknowledged Alarms</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHorn">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Horn: New Warning Or Fault Not Yet Acknowledged</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>74744282-22dd-4f0a-b0a2-0339da39de27</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Station Status for the HMI</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_ValveActuator" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command: TRUE = Open, FALSE = Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xOpenSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xClosedSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Closed End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_stSetup">
+                      <type>
+                        <derived name="ST_ValveSetup" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Hardware</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xOpenCoil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open Coil</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xCloseCoil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Close Coil, Bistable Valves Only</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_rPosition">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Estimated Position (0 - 100 %)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eStatus">
+                      <type>
+                        <derived name="EN_ValveStatus" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="EN_ValveStatus.Stopped" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Status</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_ValveFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tNow">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tLast">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rStep">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position Change This Call (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_iDirection">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Direction: 1 Open, -1 Close, 0 None</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_iLastDirection">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Direction of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_iMotion">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Physical Motion for the Estimate: 1 Open, -1 Close, 0 None</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Time Yet</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xSetupValid">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Time and Timeout Factor Valid</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xAtOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open End Confirmed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xAtClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Closed End Confirmed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xAtEnd">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valve Confirmed at the Open Or Closed End</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xMoving">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Running Towards An Unconfirmed End</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xSwitchConflict">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open and Closed Switch Active Together</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonMove">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stroke Supervision</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xLastOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Off Valve With Position Estimate and Optional End Switches</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Setup Check and Direction From the Command ---
+
+l_xSetupValid := (i_stSetup.tStroke &gt; T#0S) AND (i_stSetup.rTimeoutFactor &gt;= REAL#1.0);
+
+// Nothing Is Driven While Faulted
+IF o_eFault &lt;&gt; EN_ValveFault.None THEN
+	
+	l_iDirection := INT#0;
+	
+ELSIF i_xOpen THEN
+	
+	l_iDirection := INT#1;
+	
+ELSE
+	
+	l_iDirection := -INT#1;
+	
+END_IF
+
+// A Spring Return Valve Closes Whenever Its Coil Is Off
+IF NOT i_stSetup.xHasCloseCoil AND (l_iDirection = INT#0) THEN
+	
+	l_iMotion := -INT#1;
+	
+ELSE
+	
+	l_iMotion := l_iDirection;
+	
+END_IF
+
+
+
+// --- Integrate the Position Over Real Time ---
+
+l_tNow := TIME();
+
+IF l_xFirstCall THEN
+	
+	// Unknown Start Position: Assume the Far End So the First Stroke Is A Full Stroke
+	IF i_xOpen THEN
+		
+		o_rPosition := REAL#0.0;
+		
+	ELSE
+		
+		o_rPosition := REAL#100.0;
+		
+	END_IF
+	
+	l_rStep			:= REAL#0.0;
+	l_xFirstCall	:= FALSE;
+	
+ELSIF l_xSetupValid THEN
+	
+	l_rStep := REAL#100.0 * TIME_TO_REAL(l_tNow - l_tLast) / TIME_TO_REAL(i_stSetup.tStroke);
+	
+ELSE
+	
+	l_rStep := REAL#0.0;
+	
+END_IF
+
+l_tLast		:= l_tNow;
+o_rPosition	:= LIMIT(REAL#0.0, o_rPosition + INT_TO_REAL(l_iMotion) * l_rStep, REAL#100.0);
+
+
+
+// --- Correct the Estimate With the Installed Switches ---
+
+IF i_stSetup.xHasOpenSwitch THEN
+	
+	l_xAtOpen := i_xOpenSwitch;
+	
+	IF l_xAtOpen THEN
+		
+		o_rPosition := REAL#100.0;
+		
+	ELSIF o_rPosition &gt; REAL#99.0 THEN
+		
+		// Hold Just Below Open Until the Switch Confirms
+		o_rPosition := REAL#99.0;
+		
+	END_IF
+	
+ELSE
+	
+	l_xAtOpen := o_rPosition &gt;= REAL#100.0;
+	
+END_IF
+
+IF i_stSetup.xHasClosedSwitch THEN
+	
+	l_xAtClosed := i_xClosedSwitch;
+	
+	IF l_xAtClosed THEN
+		
+		o_rPosition := REAL#0.0;
+		
+	ELSIF o_rPosition &lt; REAL#1.0 THEN
+		
+		// Hold Just Above Closed Until the Switch Confirms
+		o_rPosition := REAL#1.0;
+		
+	END_IF
+	
+ELSE
+	
+	l_xAtClosed := o_rPosition &lt;= REAL#0.0;
+	
+END_IF
+
+
+
+// --- Stroke Supervision and Faults ---
+
+IF l_iDirection = INT#1 THEN
+	
+	l_xMoving := NOT l_xAtOpen;
+	
+ELSIF l_iDirection = -INT#1 THEN
+	
+	l_xMoving := NOT l_xAtClosed;
+	
+ELSE
+	
+	l_xMoving := FALSE;
+	
+END_IF
+
+// A Direction Change Restarts the Supervision Time
+l_tonMove(
+	IN	:= l_xMoving AND (l_iDirection = l_iLastDirection),
+	PT	:= REAL_TO_TIME(TIME_TO_REAL(i_stSetup.tStroke) * i_stSetup.rTimeoutFactor));
+
+l_iLastDirection := l_iDirection;
+
+l_xSwitchConflict	:=	i_stSetup.xHasOpenSwitch	AND
+						i_stSetup.xHasClosedSwitch	AND
+						i_xOpenSwitch				AND
+						i_xClosedSwitch;
+
+// Fault Code, Most Fundamental Fault First
+IF NOT l_xSetupValid THEN
+	
+	o_eFault := EN_ValveFault.InvalidSetup;
+	
+ELSIF l_xSwitchConflict THEN
+	
+	o_eFault := EN_ValveFault.SwitchConflict;
+	
+ELSIF l_tonMove.Q THEN
+	
+	o_eFault := EN_ValveFault.TravelTimeout;
+	
+ELSIF	(i_xOpen = l_xLastOpen)				AND
+		(o_eStatus = EN_ValveStatus.Open)	AND
+		i_stSetup.xHasOpenSwitch			AND
+		NOT i_xOpenSwitch					THEN
+	
+	o_eFault := EN_ValveFault.UnexpectedMove;
+	
+ELSIF	(i_xOpen = l_xLastOpen)				AND
+		(o_eStatus = EN_ValveStatus.Closed)	AND
+		i_stSetup.xHasClosedSwitch			AND
+		NOT i_xClosedSwitch					THEN
+	
+	o_eFault := EN_ValveFault.UnexpectedMove;
+	
+END_IF
+
+// Reset on the Rising Edge, Only When the Cause Is Gone; A Lost Switch Must Be Back First
+l_xAtEnd := l_xAtOpen OR l_xAtClosed;
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+IF	l_rtReset.Q													AND
+	l_xSetupValid												AND
+	NOT l_xSwitchConflict										AND
+	((o_eFault &lt;&gt; EN_ValveFault.UnexpectedMove) OR l_xAtEnd)	THEN
+	
+	o_eFault := EN_ValveFault.None;
+	
+END_IF
+
+l_xLastOpen := i_xOpen;
+
+
+
+// --- Status and Coils ---
+
+IF o_eFault &lt;&gt; EN_ValveFault.None THEN
+	
+	o_eStatus := EN_ValveStatus.Faulted;
+	
+ELSIF l_xAtOpen AND i_xOpen THEN
+	
+	o_eStatus := EN_ValveStatus.Open;
+	
+ELSIF l_xAtClosed AND NOT i_xOpen THEN
+	
+	o_eStatus := EN_ValveStatus.Closed;
+	
+ELSIF l_iDirection = INT#1 THEN
+	
+	o_eStatus := EN_ValveStatus.Opening;
+	
+ELSIF l_iDirection = -INT#1 THEN
+	
+	o_eStatus := EN_ValveStatus.Closing;
+	
+ELSE
+	
+	o_eStatus := EN_ValveStatus.Stopped;
+	
+END_IF
+
+IF i_stSetup.xHasCloseCoil THEN
+	
+	// Bistable: Each Coil Only While Its Stroke Is Running
+	o_xOpenCoil		:= o_eStatus = EN_ValveStatus.Opening;
+	o_xCloseCoil	:= o_eStatus = EN_ValveStatus.Closing;
+	
+ELSE
+	
+	// Spring Return: the Coil Holds the Valve Open
+	o_xOpenCoil		:= l_iDirection = INT#1;
+	o_xCloseCoil	:= FALSE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ede1fa5e-d390-48ef-b0d2-25f379975286</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_AlarmManager" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_axConditions">
+                      <type>
+                        <array>
+                          <dimension lower="EN_AlarmIdx.LevelHigh" upper="EN_AlarmIdx.PumpSetupInvalid" />
+                          <baseType>
+                            <BOOL />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Conditions From the Process</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xAcknowledge">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Acknowledge All (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_astStatus">
+                      <type>
+                        <array>
+                          <dimension lower="EN_AlarmIdx.LevelHigh" upper="EN_AlarmIdx.PumpSetupInvalid" />
+                          <baseType>
+                            <derived name="ST_AlarmStatus" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Status Per Alarm</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_aeActiveList">
+                      <type>
+                        <array>
+                          <dimension lower="EN_AlarmIdx.LevelHigh" upper="EN_AlarmIdx.PumpSetupInvalid" />
+                          <baseType>
+                            <derived name="EN_AlarmIdx" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Alarms, Highest Class First (None = Empty Slot)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eTopAlarm">
+                      <type>
+                        <derived name="EN_AlarmIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Priority Active Alarm (None = No Alarm)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_uiActiveCount">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Alarms</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_uiUnackedCount">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Unacknowledged Alarms</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xFaultActive">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> At Least One Fault Active</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xHorn">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Horn: New Warning Or Fault Not Yet Acknowledged</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_axLastConditions">
+                      <type>
+                        <array>
+                          <dimension lower="EN_AlarmIdx.LevelHigh" upper="EN_AlarmIdx.PumpSetupInvalid" />
+                          <baseType>
+                            <BOOL />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conditions of the Previous Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtAcknowledge">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Acknowledge Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eAlarm">
+                      <type>
+                        <derived name="EN_AlarmIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Loop Variable</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eSlot">
+                      <type>
+                        <derived name="EN_AlarmIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active List Slot Loop Variable</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eClass">
+                      <type>
+                        <derived name="EN_AlarmClass" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Class Loop Variable</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xPlaced">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Already Put Into the List</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Table With Latch, Acknowledge and Priority List</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Update Every Alarm From Its Condition ---
+
+l_rtAcknowledge(
+	CLK	:= i_xAcknowledge);
+
+FOR l_eAlarm := GVL_Alarms.c_eFirstAlarm TO GVL_Alarms.c_eLastAlarm DO
+	
+	// Acknowledge First, So An Alarm Raised In the Same Cycle Stays Unacknowledged
+	IF l_rtAcknowledge.Q THEN
+		
+		o_astStatus[l_eAlarm].xUnacknowledged := FALSE;
+		
+	END_IF
+	
+	// New Occurrence on the Rising Edge of the Condition
+	IF i_axConditions[l_eAlarm] AND NOT l_axLastConditions[l_eAlarm] THEN
+		
+		o_astStatus[l_eAlarm].xActive			:= TRUE;
+		o_astStatus[l_eAlarm].xUnacknowledged	:= TRUE;
+		o_astStatus[l_eAlarm].udiOccurrences	:= o_astStatus[l_eAlarm].udiOccurrences + UDINT#1;
+		
+	END_IF
+	
+	// A Latching Alarm Clears Only Once Acknowledged and the Condition Is Gone
+	IF NOT i_axConditions[l_eAlarm] THEN
+		
+		IF	NOT GVL_Alarms.c_astAlarmTable[l_eAlarm].xLatching	OR
+			NOT o_astStatus[l_eAlarm].xUnacknowledged			THEN
+			
+			o_astStatus[l_eAlarm].xActive := FALSE;
+			
+		END_IF
+		
+	END_IF
+	
+	l_axLastConditions[l_eAlarm] := i_axConditions[l_eAlarm];
+	
+END_FOR
+
+
+
+// --- Build the Active List: Faults First, Then Warnings, Then Info ---
+
+o_uiActiveCount		:= 0;
+o_uiUnackedCount	:= 0;
+o_xFaultActive		:= FALSE;
+o_xHorn				:= FALSE;
+
+// Empty the List Before It Is Built Again
+FOR l_eSlot := GVL_Alarms.c_eFirstAlarm TO GVL_Alarms.c_eLastAlarm DO
+	
+	o_aeActiveList[l_eSlot] := EN_AlarmIdx.None;
+	
+END_FOR
+
+FOR l_eClass := EN_AlarmClass.Fault TO EN_AlarmClass.Info BY -SINT#1 DO
+	
+	FOR l_eAlarm := GVL_Alarms.c_eFirstAlarm TO GVL_Alarms.c_eLastAlarm DO
+		
+		IF	o_astStatus[l_eAlarm].xActive								AND
+			(GVL_Alarms.c_astAlarmTable[l_eAlarm].eClass = l_eClass)	THEN
+			
+			o_uiActiveCount	:= o_uiActiveCount + UINT#1;
+			l_xPlaced		:= FALSE;
+			
+			// Put the Alarm Into the First Empty Slot
+			FOR l_eSlot := GVL_Alarms.c_eFirstAlarm TO GVL_Alarms.c_eLastAlarm DO
+				
+				IF	NOT l_xPlaced									AND
+					(o_aeActiveList[l_eSlot] = EN_AlarmIdx.None)	THEN
+					
+					o_aeActiveList[l_eSlot]	:= l_eAlarm;
+					l_xPlaced				:= TRUE;
+					
+				END_IF
+				
+			END_FOR
+			
+		END_IF
+		
+	END_FOR
+	
+END_FOR
+
+// The First Slot Holds the Highest Priority Alarm (None When the List Is Empty)
+o_eTopAlarm := o_aeActiveList[GVL_Alarms.c_eFirstAlarm];
+
+
+
+// --- Summary Outputs ---
+
+FOR l_eAlarm := GVL_Alarms.c_eFirstAlarm TO GVL_Alarms.c_eLastAlarm DO
+	
+	IF o_astStatus[l_eAlarm].xUnacknowledged THEN
+		
+		o_uiUnackedCount := o_uiUnackedCount + UINT#1;
+		
+		IF GVL_Alarms.c_astAlarmTable[l_eAlarm].eClass &lt;&gt; EN_AlarmClass.Info THEN
+			
+			o_xHorn := TRUE;
+			
+		END_IF
+		
+	END_IF
+	
+	IF	o_astStatus[l_eAlarm].xActive										AND
+		(GVL_Alarms.c_astAlarmTable[l_eAlarm].eClass = EN_AlarmClass.Fault)	THEN
+		
+		o_xFaultActive := TRUE;
+		
+	END_IF
+	
+END_FOR
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>56f1eaf5-aee1-4fde-a422-0570dc74146e</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Debounce" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xRaw">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Input Signal</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tOnDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#50ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time the Input Must Stay TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tOffDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#50ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time the Input Must Stay FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xOut">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filtered Signal</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiBounces">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Changes That Were Filtered Out</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tonOn">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonOff">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Off Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xLastRaw">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Input of the Previous Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Digital Input Filter With Separate on and Off Delays</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Digital Input Filter With Separate on and Off Delays ---
+
+l_tonOn(
+	IN	:= i_xRaw AND NOT o_xOut,
+	PT	:= i_tOnDelay);
+
+l_tonOff(
+	IN	:= NOT i_xRaw AND o_xOut,
+	PT	:= i_tOffDelay);
+
+// Count A Raw Change That Did Not Survive Its Delay
+IF (i_xRaw &lt;&gt; l_xLastRaw) AND (i_xRaw = o_xOut) THEN
+	
+	o_udiBounces := o_udiBounces + UDINT#1;
+	
+END_IF
+
+IF l_tonOn.Q THEN
+	
+	o_xOut := TRUE;
+	
+ELSIF l_tonOff.Q THEN
+	
+	o_xOut := FALSE;
+	
+END_IF
+
+l_xLastRaw := i_xRaw;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>972ba781-8504-47c4-a99f-6b05e08a967d</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FN_ScaleAnalog" pouType="function">
+                <interface>
+                  <returnType>
+                    <REAL />
+                  </returnType>
+                  <inputVars>
+                    <variable name="i_iRaw">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value From the Input Card</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_iRawMin">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value at Range Low</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_iRawMax">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="27648" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value at Range High</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rEuMin">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Engineering Value at Range Low</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rEuMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="100.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Engineering Value at Range High</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xCfgValid">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Range Valid (Max Above Min)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xUnderRange">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Below Range Low</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xOverRange">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Above Range High</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_diClamped">
+                      <type>
+                        <DINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Limited to the Range</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_diSpan">
+                      <type>
+                        <DINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Range Width</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Analog Value to Engineering Units With Clamp</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Configuration Check: A Wrong Range Would Divide by Zero ---
+
+o_xCfgValid := i_iRawMax &gt; i_iRawMin;
+
+
+
+// --- Scaling In DINT, So A Wide Raw Range Cannot Overflow INT ---
+
+IF o_xCfgValid THEN
+	
+	o_xUnderRange	:= i_iRaw &lt; i_iRawMin;
+	o_xOverRange	:= i_iRaw &gt; i_iRawMax;
+	l_diClamped		:= INT_TO_DINT(LIMIT(i_iRawMin, i_iRaw, i_iRawMax));
+	l_diSpan		:= INT_TO_DINT(i_iRawMax) - INT_TO_DINT(i_iRawMin);
+	FN_ScaleAnalog	:= i_rEuMin + (DINT_TO_REAL(l_diClamped - INT_TO_DINT(i_iRawMin)) * (i_rEuMax - i_rEuMin) / DINT_TO_REAL(l_diSpan));
+	
+ELSE
+	
+	o_xUnderRange	:= FALSE;
+	o_xOverRange	:= FALSE;
+	FN_ScaleAnalog	:= i_rEuMin;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>a0f8ee9f-b8c5-49c7-8fb2-1602f9d58851</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Ramp" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramp Active, FALSE Ramps Down to Zero</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rTarget">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Target Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rRateUp">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="10" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rise Rate (Units Per Second)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rRateDown">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="20" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fall Rate (Units Per Second)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_rOutput">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramped Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xAtTarget">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Output Reached the Target</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tLastCall">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rDeltaSeconds">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Seconds Since the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rGoal">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Target After Enable Check</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rStep">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Allowed Change This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Time Yet</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Based Setpoint Ramp With Separate Up and Down Rates</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Real Elapsed Time Makes the Rate Independent of the Task Cycle ---
+
+IF l_xFirstCall THEN
+	
+	l_rDeltaSeconds	:= 0;
+	l_xFirstCall	:= FALSE;
+	
+ELSE
+	
+	l_rDeltaSeconds := TIME_TO_REAL(TIME() - l_tLastCall) / REAL#1000.0;
+	
+END_IF
+
+l_tLastCall := TIME();
+
+IF i_xEnable THEN
+	
+	l_rGoal := i_rTarget;
+	
+ELSE
+	
+	l_rGoal := 0;
+	
+END_IF
+
+IF o_rOutput &lt; l_rGoal THEN
+	
+	l_rStep		:= ABS(i_rRateUp) * l_rDeltaSeconds;
+	o_rOutput	:= MIN(o_rOutput + l_rStep, l_rGoal);
+	
+ELSIF o_rOutput &gt; l_rGoal THEN
+	
+	l_rStep		:= ABS(i_rRateDown) * l_rDeltaSeconds;
+	o_rOutput	:= MAX(o_rOutput - l_rStep, l_rGoal);
+	
+END_IF
+
+o_xAtTarget := o_rOutput = l_rGoal;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>d0d7654f-5d37-4f28-a52b-6b9b6b046cef</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Plant" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulated Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonV101Open">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Travel to Open</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonV101Close">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Travel to Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonV102Close">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Travel to Closed</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation of Valves, Pump and Tank</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Plant Simulation of Valves, Pump and Tank ---
+
+IF GVL_Sim.g_xEnable THEN
+	
+	// Valves Reach Their End After the Travel Time; A Stuck Switch Never Reports It, A Switch Stuck Active Always Does
+	tonV101Open(
+		IN	:= GVL_Io.g_xV101Coil,
+		PT	:= GVL_Sim.g_tValveTravel);
+	
+	tonV101Close(
+		IN	:= NOT GVL_Io.g_xV101Coil,
+		PT	:= GVL_Sim.g_tValveTravel);
+	
+	tonV102Close(
+		IN	:= NOT GVL_Io.g_xV102Coil,
+		PT	:= GVL_Sim.g_tValveTravel);
+	
+	GVL_Io.g_xV101OpenSwitch	:=	(tonV101Open.Q AND NOT GVL_Sim.g_xInjectV101Stuck)	OR
+									GVL_Sim.g_xInjectV101OpenSwitchOn;
+	
+	GVL_Io.g_xV101ClosedSwitch	:=	(tonV101Close.Q AND NOT GVL_Sim.g_xInjectV101CloseStuck)	OR
+									GVL_Sim.g_xInjectV101ClosedSwitchOn;
+	
+	GVL_Io.g_xV102ClosedSwitch	:=	(tonV102Close.Q AND NOT GVL_Sim.g_xInjectV102Stuck)	OR
+									GVL_Sim.g_xInjectV102ClosedSwitchOn;
+	
+	// Inflow Needs An Open Inlet and A Running Pump; Outflow Through the Open Drain
+	IF tonV101Open.Q AND NOT GVL_Sim.g_xInjectNoInflow THEN
+		
+		rLevel := rLevel + GVL_Io.g_rP101Speed * REAL#0.005;
+		
+	END_IF
+	
+	IF NOT tonV102Close.Q AND NOT GVL_Sim.g_xInjectDrainBlocked THEN
+		
+		rLevel := rLevel - REAL#0.6;
+		
+	END_IF
+	
+	rLevel := LIMIT(REAL#0.0, rLevel, REAL#100.0);
+	
+	// A Wire Break Drives the Raw Value Below the Range; A Level High Test Shows 90 %
+	IF GVL_Sim.g_xInjectLevelWireBreak THEN
+		
+		GVL_Io.g_iLevelRaw := -INT#1000;
+		
+	ELSIF GVL_Sim.g_xInjectLevelHigh THEN
+		
+		// Transmitter Reads 90 % Without Changing the Simulated Level
+		GVL_Io.g_iLevelRaw := REAL_TO_INT(REAL#90.0 * REAL#276.48);
+		
+	ELSE
+		
+		GVL_Io.g_iLevelRaw := REAL_TO_INT(rLevel * REAL#276.48);
+		
+	END_IF
+	
+	// Safety Signals Read TRUE While Healthy
+	GVL_Io.g_xLevelBelowHighHigh	:= (rLevel &lt; REAL#97.0) AND NOT GVL_Sim.g_xInjectHighHigh;
+	GVL_Io.g_xPumpOverloadOk		:= NOT GVL_Sim.g_xInjectOverload;
+	GVL_Io.g_xEmergencyStopOk		:= NOT GVL_Sim.g_xInjectEmergencyStop;
+	
+END_IF</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>2e25c9ef-f277-4770-800f-4106b13b6a8b</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_FillStation" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start A Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xHold">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold the Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xResume">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Resume the Held Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop and Abort the Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Faults (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xManual">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual Mode Active</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xManualV101Open">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual: Open V101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xManualV102Open">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual: Open V102</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xManualPumpRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual: Run P101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xFaultActive">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Fault Alarm Is Active (From FB_AlarmManager)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rBatchLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="70.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level to Fill to (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rPumpSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="80.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Speed Setpoint (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_stCfg">
+                      <type>
+                        <derived name="ST_FillStationCfg" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Timeouts, Levels and Device Setup</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_iLevelRaw">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Raw Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xLevelBelowHighHigh">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSHH101: TRUE = Below High High</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xPumpOverloadOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Overload Relay Not Tripped</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xV101OpenSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Open End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xV101ClosedSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Closed End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xV102ClosedSwitch">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Closed End Switch</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_eState">
+                      <type>
+                        <derived name="EN_FillStationState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xV101Coil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Coil</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xV102Coil">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Coil</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_rP101Speed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Speed Reference (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eLevelFault">
+                      <type>
+                        <derived name="EN_AnalogFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xLevelBelowHighHigh">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSHH101 Not Tripped (Filtered)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eV101Status">
+                      <type>
+                        <derived name="EN_ValveStatus" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Status</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eV101Fault">
+                      <type>
+                        <derived name="EN_ValveFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eV102Status">
+                      <type>
+                        <derived name="EN_ValveStatus" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Status</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eV102Fault">
+                      <type>
+                        <derived name="EN_ValveFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_ePumpFault">
+                      <type>
+                        <derived name="EN_PumpFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xStepTimeout">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Step Timed Out, Cleared by Reset</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eTimeoutState">
+                      <type>
+                        <derived name="EN_FillStationState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State That Timed Out (Idle = None)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiBatches">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Finished Batches</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiAborted">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batches Stopped by the Operator</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xReadyToStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Accepted Now: Idle Or Done, Auto, No Fault, V102 Closed</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_fbLevel">
+                      <type>
+                        <derived name="FB_AnalogInput" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Level Transmitter</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_fbHighHigh">
+                      <type>
+                        <derived name="FB_Debounce" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSHH101 Trip Filter</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_fbV101">
+                      <type>
+                        <derived name="FB_ValveActuator" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve V101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_fbV102">
+                      <type>
+                        <derived name="FB_ValveActuator" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve V102</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_fbP101">
+                      <type>
+                        <derived name="FB_PumpDrive" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtStart">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtHold">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtResume">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Resume Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtStop">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonState">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time In the Active State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tStateTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Timeout of the Active State (T#0S = None)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eLastState">
+                      <type>
+                        <derived name="EN_FillStationState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State of the Previous Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xStateEntry">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> First Cycle of A State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eResumeState">
+                      <type>
+                        <derived name="EN_FillStationState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State to Resume After Held</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xResetReq">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Request In Fault, Valid for c_tResetWindow</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonResetWin">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Request Window</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xBatchActive">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Running Step Is Active (OpenInlet to Draining)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xStopAllowed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Accepted: Running Step, Holding Or Held</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xInletOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Confirmed Open</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xInletClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Confirmed Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xDrainClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Confirmed Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xPumpStopped">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Ramp at Zero</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xPumpPermit">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Interlock: V101 Open and LSHH101 Not Tripped</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xV101Cmd">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command to V101 From the State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xV102Cmd">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command to V102 From the State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xPumpCmd">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Command to P101 From the State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xHardStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Hard Stop From the State</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars constant="true">
+                    <variable name="c_tResetWindow">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#500ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Request Window After the Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_rBatchLevelMin">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="5.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lowest Allowed Batch Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_rBatchLevelMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="80.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Allowed Batch Level (%), Below Level High</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Station: State Machine With Hold, Stop and Fault, Owns Its Devices</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Signals and Device Feedback ---
+
+l_fbLevel(
+	i_iRaw	:= i_iLevelRaw);
+
+o_rLevel		:= l_fbLevel.o_rValue;
+o_eLevelFault	:= l_fbLevel.o_eFault;
+
+// The Filter Works on the Trip Signal, So A Healthy Switch Reads Healthy From the First Cycle
+l_fbHighHigh(
+	i_xRaw		:= NOT i_xLevelBelowHighHigh,
+	i_tOnDelay	:= T#100MS,
+	i_tOffDelay	:= T#1S);
+
+o_xLevelBelowHighHigh := NOT l_fbHighHigh.o_xOut;
+
+// Feedback of the Previous Device Call
+l_xInletOpen	:= l_fbV101.o_eStatus = EN_ValveStatus.Open;
+l_xInletClosed	:= l_fbV101.o_eStatus = EN_ValveStatus.Closed;
+l_xDrainClosed	:= l_fbV102.o_eStatus = EN_ValveStatus.Closed;
+l_xPumpStopped	:= l_fbP101.o_xStopped;
+l_xPumpPermit	:= l_xInletOpen AND o_xLevelBelowHighHigh;
+
+// A New Batch Never Fills While the Tank Still Drains: Start Needs V102 Confirmed Closed
+o_xReadyToStart	:=	l_xDrainClosed		AND
+					NOT i_xManual		AND
+					NOT i_xFaultActive	AND
+					((o_eState = EN_FillStationState.Idle) OR (o_eState = EN_FillStationState.Done));
+
+l_rtStart(
+	CLK	:= i_xStart);
+
+l_rtHold(
+	CLK	:= i_xHold);
+
+l_rtResume(
+	CLK	:= i_xResume);
+
+l_rtStop(
+	CLK	:= i_xStop);
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+
+
+// --- Reset Request Window ---
+
+// A Reset Edge In Fault Stays Valid for c_tResetWindow, So Alarms Acknowledged by the Same Press Can Clear First
+IF l_rtReset.Q AND (o_eState = EN_FillStationState.Fault) THEN
+	
+	l_xResetReq := TRUE;
+	
+END_IF
+
+l_tonResetWin(
+	IN	:= l_xResetReq,
+	PT	:= c_tResetWindow);
+
+IF l_tonResetWin.Q THEN
+	
+	l_xResetReq := FALSE;
+	
+END_IF
+
+
+
+// --- State Timer and Timeout ---
+
+// The State Timer Restarts on Every State Change
+l_xStateEntry	:= o_eState &lt;&gt; l_eLastState;
+l_eLastState	:= o_eState;
+
+CASE o_eState OF
+	
+	EN_FillStationState.OpenInlet:
+		
+		l_tStateTimeout := i_stCfg.tOpenInletTimeout;
+		
+	EN_FillStationState.Filling:
+		
+		l_tStateTimeout := i_stCfg.tFillingTimeout;
+		
+	EN_FillStationState.CloseInlet:
+		
+		l_tStateTimeout := i_stCfg.tCloseInletTimeout;
+		
+	EN_FillStationState.Draining:
+		
+		l_tStateTimeout := i_stCfg.tDrainingTimeout;
+		
+	EN_FillStationState.Holding:
+		
+		l_tStateTimeout := i_stCfg.tHoldingTimeout;
+		
+	EN_FillStationState.Stopping:
+		
+		l_tStateTimeout := i_stCfg.tStoppingTimeout;
+	
+ELSE
+	
+	// Waiting States Have No Timeout
+	l_tStateTimeout := T#0S;
+	
+END_CASE
+
+l_tonState(
+	IN	:= (l_tStateTimeout &gt; T#0S) AND NOT l_xStateEntry,
+	PT	:= l_tStateTimeout);
+
+l_xBatchActive	:=	(o_eState = EN_FillStationState.OpenInlet)	OR
+					(o_eState = EN_FillStationState.Filling)	OR
+					(o_eState = EN_FillStationState.CloseInlet)	OR
+					(o_eState = EN_FillStationState.Draining);
+
+l_xStopAllowed	:=	l_xBatchActive								OR
+					(o_eState = EN_FillStationState.Holding)	OR
+					(o_eState = EN_FillStationState.Held);
+
+
+
+// --- Transitions Valid In Every State ---
+
+// A Fault Alarm Or A Timeout Wins Over Every Other Transition
+IF	(o_eState &lt;&gt; EN_FillStationState.Fault)	AND
+	(i_xFaultActive OR l_tonState.Q)		THEN
+	
+	IF l_tonState.Q THEN
+		
+		o_xStepTimeout	:= TRUE;
+		o_eTimeoutState	:= o_eState;
+		
+	END_IF
+	
+	o_eState := EN_FillStationState.Fault;
+	
+ELSIF l_rtStop.Q AND l_xStopAllowed THEN
+	
+	o_eState := EN_FillStationState.Stopping;
+	
+ELSIF l_rtHold.Q AND l_xBatchActive THEN
+	
+	// Resume Rule: the Inlet Must Be Open Again Before the Pump Runs
+	IF o_eState = EN_FillStationState.Filling THEN
+		
+		l_eResumeState := EN_FillStationState.OpenInlet;
+		
+	ELSE
+		
+		l_eResumeState := o_eState;
+		
+	END_IF
+	
+	o_eState := EN_FillStationState.Holding;
+	
+END_IF
+
+
+
+// --- State Machine ---
+
+CASE o_eState OF
+	
+	EN_FillStationState.Idle:
+		
+		IF l_rtStart.Q AND o_xReadyToStart THEN
+			
+			o_eState := EN_FillStationState.OpenInlet;
+			
+		END_IF
+		
+	EN_FillStationState.Done:
+		
+		IF i_xManual THEN
+			
+			o_eState := EN_FillStationState.Idle;
+			
+		ELSIF l_rtStart.Q AND o_xReadyToStart THEN
+			
+			o_eState := EN_FillStationState.OpenInlet;
+			
+		END_IF
+		
+	EN_FillStationState.OpenInlet:
+		
+		IF l_xInletOpen THEN
+			
+			o_eState := EN_FillStationState.Filling;
+			
+		END_IF
+		
+	EN_FillStationState.Filling:
+		
+		IF o_rLevel &gt;= LIMIT(c_rBatchLevelMin, i_rBatchLevel, c_rBatchLevelMax) THEN
+			
+			o_eState := EN_FillStationState.CloseInlet;
+			
+		END_IF
+		
+	EN_FillStationState.CloseInlet:
+		
+		IF l_xPumpStopped AND l_xInletClosed THEN
+			
+			o_eState := EN_FillStationState.Draining;
+			
+		END_IF
+		
+	EN_FillStationState.Draining:
+		
+		IF o_rLevel &lt; i_stCfg.rEmptyLevel THEN
+			
+			o_udiBatches	:= o_udiBatches + UDINT#1;
+			o_eState		:= EN_FillStationState.Done;
+			
+		END_IF
+		
+	EN_FillStationState.Holding:
+		
+		IF	l_xPumpStopped	AND
+			l_xInletClosed	AND
+			l_xDrainClosed	THEN
+			
+			o_eState := EN_FillStationState.Held;
+			
+		END_IF
+		
+	EN_FillStationState.Held:
+		
+		IF l_rtResume.Q THEN
+			
+			o_eState := l_eResumeState;
+			
+		END_IF
+		
+	EN_FillStationState.Stopping:
+		
+		IF	l_xPumpStopped	AND
+			l_xInletClosed	AND
+			l_xDrainClosed	THEN
+			
+			o_udiAborted	:= o_udiAborted + UDINT#1;
+			o_eState		:= EN_FillStationState.Idle;
+			
+		END_IF
+		
+	EN_FillStationState.Fault:
+		
+		// A Reset Request Clears the Timeout; the State Is Left With No Fault Alarm Left and the Pump Ramp at 0
+		IF l_xResetReq THEN
+			
+			o_xStepTimeout	:= FALSE;
+			o_eTimeoutState	:= EN_FillStationState.Idle;
+			
+			IF NOT i_xFaultActive AND l_xPumpStopped THEN
+				
+				l_xResetReq	:= FALSE;
+				o_eState	:= EN_FillStationState.Idle;
+				
+			END_IF
+			
+		END_IF
+	
+ELSE
+	
+	// Unknown State: Go to the Safe State
+	o_eState := EN_FillStationState.Fault;
+	
+END_CASE
+
+
+
+// --- Commands From the State ---
+
+// Everything Off Unless the State Below Sets It
+l_xV101Cmd	:= FALSE;
+l_xV102Cmd	:= FALSE;
+l_xPumpCmd	:= FALSE;
+l_xHardStop	:= FALSE;
+
+CASE o_eState OF
+	
+	EN_FillStationState.Idle,
+	EN_FillStationState.Done:
+		
+		// Manual Mode: Each Device Follows Its Manual Command; the Pump Also Needs the Manual V101 Command
+		IF i_xManual THEN
+			
+			l_xV101Cmd	:= i_xManualV101Open;
+			l_xV102Cmd	:= i_xManualV102Open;
+			l_xPumpCmd	:= i_xManualPumpRun AND i_xManualV101Open;
+			
+		END_IF
+		
+	EN_FillStationState.OpenInlet:
+		
+		l_xV101Cmd := TRUE;
+		
+	EN_FillStationState.Filling:
+		
+		l_xV101Cmd	:= TRUE;
+		l_xPumpCmd	:= TRUE;
+		
+	EN_FillStationState.Draining:
+		
+		l_xV102Cmd := TRUE;
+		
+	EN_FillStationState.CloseInlet,
+	EN_FillStationState.Holding,
+	EN_FillStationState.Held,
+	EN_FillStationState.Stopping:
+		
+		// Pump Ramps Down; V101 Follows the Interlock Below
+		l_xPumpCmd := FALSE;
+		
+	EN_FillStationState.Fault:
+		
+		// Safe State: Coils Off, Pump Stopped at Once
+		l_xHardStop := TRUE;
+	
+ELSE
+	
+	l_xHardStop := TRUE;
+	
+END_CASE
+
+// Interlock: V101 Stays Open Until P101 Is at 0, So the Pump Never Runs Against A Closed Inlet (Not on A Hard Stop)
+l_xV101Cmd := l_xV101Cmd OR (NOT l_xPumpStopped AND NOT l_xHardStop);
+
+
+
+// --- Devices ---
+
+l_fbV101(
+	i_xOpen			:= l_xV101Cmd,
+	i_xOpenSwitch	:= i_xV101OpenSwitch,
+	i_xClosedSwitch	:= i_xV101ClosedSwitch,
+	i_xReset		:= i_xReset,
+	i_stSetup		:= i_stCfg.stV101,
+	o_xOpenCoil		=&gt; o_xV101Coil,
+	o_eStatus		=&gt; o_eV101Status,
+	o_eFault		=&gt; o_eV101Fault);
+
+l_fbV102(
+	i_xOpen			:= l_xV102Cmd,
+	i_xClosedSwitch	:= i_xV102ClosedSwitch,
+	i_xReset		:= i_xReset,
+	i_stSetup		:= i_stCfg.stV102,
+	o_xOpenCoil		=&gt; o_xV102Coil,
+	o_eStatus		=&gt; o_eV102Status,
+	o_eFault		=&gt; o_eV102Fault);
+
+// Interlock: P101 Runs Only While V101 Is Open and LSHH101 Is Not Tripped
+l_fbP101(
+	i_xRun			:= l_xPumpCmd AND l_xPumpPermit,
+	i_rSpeed		:= i_rPumpSpeed,
+	i_xOverloadOk	:= i_xPumpOverloadOk,
+	i_xHardStop		:= l_xHardStop,
+	i_xReset		:= i_xReset,
+	i_stSetup		:= i_stCfg.stPump,
+	o_rSpeed		=&gt; o_rP101Speed,
+	o_eFault		=&gt; o_ePumpFault);</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>81a1df20-0bfb-4dff-9186-d84794bdda09</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbStation">
+                      <type>
+                        <derived name="FB_FillStation" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Station T100</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stStationCfg">
+                      <type>
+                        <derived name="ST_FillStationCfg" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Timeouts, Levels and Device Setup</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eMode">
+                      <type>
+                        <derived name="EN_OperatingMode" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Accepted Operating Mode</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbAlarms">
+                      <type>
+                        <derived name="FB_AlarmManager" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Alarms</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="axConditions">
+                      <type>
+                        <array>
+                          <dimension lower="EN_AlarmIdx.LevelHigh" upper="EN_AlarmIdx.PumpSetupInvalid" />
+                          <baseType>
+                            <BOOL />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm Conditions</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Station Coordinator: Operating Mode, Alarms and HMI Status</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Operating Mode ---
+
+// A Mode Change Is Accepted Only While No Batch Runs; A Refused Request Falls Back to the Accepted Mode
+IF GVL_Hmi.g_stCmd.eMode &lt;&gt; eMode THEN
+	
+	IF	(fbStation.o_eState = EN_FillStationState.Idle)	OR
+		(fbStation.o_eState = EN_FillStationState.Done)	THEN
+		
+		eMode := GVL_Hmi.g_stCmd.eMode;
+		
+	ELSE
+		
+		GVL_Hmi.g_stCmd.eMode := eMode;
+		
+	END_IF
+	
+END_IF
+
+
+
+// --- Fill Station ---
+
+// The Station Runs First, So the Alarms Below See Its Outputs of This Cycle; It Sees the Fault Summary of the Last Cycle
+fbStation(
+	i_xStart				:= GVL_Hmi.g_stCmd.xStart,
+	i_xHold					:= GVL_Hmi.g_stCmd.xHold,
+	i_xResume				:= GVL_Hmi.g_stCmd.xResume,
+	i_xStop					:= GVL_Hmi.g_stCmd.xStop,
+	i_xReset				:= GVL_Hmi.g_stCmd.xReset,
+	i_xManual				:= eMode = EN_OperatingMode.Manual,
+	i_xManualV101Open		:= GVL_Hmi.g_stCmd.xManualV101Open,
+	i_xManualV102Open		:= GVL_Hmi.g_stCmd.xManualV102Open,
+	i_xManualPumpRun		:= GVL_Hmi.g_stCmd.xManualPumpRun,
+	i_xFaultActive			:= fbAlarms.o_xFaultActive,
+	i_rBatchLevel			:= GVL_Hmi.g_stCmd.rBatchLevel,
+	i_rPumpSpeed			:= GVL_Hmi.g_stCmd.rPumpSpeed,
+	i_stCfg					:= stStationCfg,
+	i_iLevelRaw				:= GVL_Io.g_iLevelRaw,
+	i_xLevelBelowHighHigh	:= GVL_Io.g_xLevelBelowHighHigh,
+	i_xPumpOverloadOk		:= GVL_Io.g_xPumpOverloadOk,
+	i_xV101OpenSwitch		:= GVL_Io.g_xV101OpenSwitch,
+	i_xV101ClosedSwitch		:= GVL_Io.g_xV101ClosedSwitch,
+	i_xV102ClosedSwitch		:= GVL_Io.g_xV102ClosedSwitch,
+	o_xV101Coil				=&gt; GVL_Io.g_xV101Coil,
+	o_xV102Coil				=&gt; GVL_Io.g_xV102Coil,
+	o_rP101Speed			=&gt; GVL_Io.g_rP101Speed);
+
+
+
+// --- Alarms, In the Order of the Alarm Table ---
+
+axConditions[EN_AlarmIdx.LevelHigh]				:= fbStation.o_rLevel &gt;= REAL#85.0;
+axConditions[EN_AlarmIdx.FloatSwitchHighHigh]	:= NOT fbStation.o_xLevelBelowHighHigh;
+axConditions[EN_AlarmIdx.PumpOverload]			:= fbStation.o_ePumpFault = EN_PumpFault.Overload;
+axConditions[EN_AlarmIdx.LevelSignalBad]		:= fbStation.o_eLevelFault &lt;&gt; EN_AnalogFault.None;
+axConditions[EN_AlarmIdx.V101Fault]				:= fbStation.o_eV101Fault &lt;&gt; EN_ValveFault.None;
+axConditions[EN_AlarmIdx.EmergencyStop]			:= NOT GVL_Io.g_xEmergencyStopOk;
+axConditions[EN_AlarmIdx.StepTimeout]			:= fbStation.o_xStepTimeout;
+axConditions[EN_AlarmIdx.V102Fault]				:= fbStation.o_eV102Fault &lt;&gt; EN_ValveFault.None;
+axConditions[EN_AlarmIdx.PumpSetupInvalid]		:= fbStation.o_ePumpFault = EN_PumpFault.InvalidSetup;
+
+fbAlarms(
+	i_axConditions	:= axConditions,
+	i_xAcknowledge	:= GVL_Hmi.g_stCmd.xReset);
+
+
+
+// --- HMI Status ---
+
+GVL_Hmi.g_stStatus.eMode				:= eMode;
+GVL_Hmi.g_stStatus.eState				:= fbStation.o_eState;
+GVL_Hmi.g_stStatus.rLevel				:= fbStation.o_rLevel;
+GVL_Hmi.g_stStatus.rP101Speed			:= fbStation.o_rP101Speed;
+GVL_Hmi.g_stStatus.eV101Status			:= fbStation.o_eV101Status;
+GVL_Hmi.g_stStatus.eV102Status			:= fbStation.o_eV102Status;
+GVL_Hmi.g_stStatus.eV101Fault			:= fbStation.o_eV101Fault;
+GVL_Hmi.g_stStatus.eV102Fault			:= fbStation.o_eV102Fault;
+GVL_Hmi.g_stStatus.ePumpFault			:= fbStation.o_ePumpFault;
+GVL_Hmi.g_stStatus.eLevelFault			:= fbStation.o_eLevelFault;
+GVL_Hmi.g_stStatus.xLevelBelowHighHigh	:= fbStation.o_xLevelBelowHighHigh;
+GVL_Hmi.g_stStatus.eTimeoutState		:= fbStation.o_eTimeoutState;
+GVL_Hmi.g_stStatus.udiBatches			:= fbStation.o_udiBatches;
+GVL_Hmi.g_stStatus.udiAborted			:= fbStation.o_udiAborted;
+GVL_Hmi.g_stStatus.xReadyToStart		:= fbStation.o_xReadyToStart;
+GVL_Hmi.g_stStatus.eTopAlarm			:= fbAlarms.o_eTopAlarm;
+GVL_Hmi.g_stStatus.uiActiveAlarms		:= fbAlarms.o_uiActiveCount;
+GVL_Hmi.g_stStatus.uiUnackedAlarms		:= fbAlarms.o_uiUnackedCount;
+GVL_Hmi.g_stStatus.xHorn				:= fbAlarms.o_xHorn;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>c09ffb8e-91f4-43bc-8915-35e35edecbd7</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_AnalogInput" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_iRaw">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value From the Input Card</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_iRawMin">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value at Range Low</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_iRawMax">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="27648" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value at Range High</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rEuMin">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Engineering Value at Range Low</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rEuMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="100.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Engineering Value at Range High</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_rValue">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Validated Value (Last Good Value on Fault)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xSignalOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Signal In Range With A Valid Scaling Range</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_AnalogFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_rScaled">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Scaled Value of This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xCfgValid">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Range Valid</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xUnderRange">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Below Range Low</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xOverRange">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Value Above Range High</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Analog Input With Scaling, Signal Check and Fault Code</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Scaling ---
+
+l_rScaled := FN_ScaleAnalog(
+	i_iRaw			:= i_iRaw,
+	i_iRawMin		:= i_iRawMin,
+	i_iRawMax		:= i_iRawMax,
+	i_rEuMin		:= i_rEuMin,
+	i_rEuMax		:= i_rEuMax,
+	o_xCfgValid		=&gt; l_xCfgValid,
+	o_xUnderRange	=&gt; l_xUnderRange,
+	o_xOverRange	=&gt; l_xOverRange);
+
+
+
+// --- Fault Code, Most Fundamental Fault First ---
+
+IF NOT l_xCfgValid THEN
+	
+	o_eFault := EN_AnalogFault.InvalidRange;
+	
+ELSIF l_xUnderRange THEN
+	
+	o_eFault := EN_AnalogFault.UnderRange;
+	
+ELSIF l_xOverRange THEN
+	
+	o_eFault := EN_AnalogFault.OverRange;
+	
+ELSE
+	
+	o_eFault := EN_AnalogFault.None;
+	
+END_IF
+
+
+
+// --- Validated Value ---
+
+o_xSignalOk := o_eFault = EN_AnalogFault.None;
+
+// Keep the Last Good Value While the Signal Is Bad
+IF o_xSignalOk THEN
+	
+	o_rValue := l_rScaled;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>8ee942d2-6917-4627-9677-bcce2522ddb7</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_PumpDrive" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Run Command</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Setpoint (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xOverloadOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Overload Relay Not Tripped</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xHardStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop at Once Without Ramp</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_stSetup">
+                      <type>
+                        <derived name="ST_PumpSetup" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramp Rates</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_rSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Reference to the Drive (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xStopped">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramp at Zero, Pump Stopped</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_PumpFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_fbRamp">
+                      <type>
+                        <derived name="FB_Ramp" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Ramp</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xSetupValid">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramp Rates Above Zero</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xLockout">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reference Held at Zero After A Hard Stop</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump With Speed Ramp, Overload Supervision and Hard Stop</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Faults ---
+
+l_xSetupValid := (i_stSetup.rRateUp &gt; REAL#0.0) AND (i_stSetup.rRateDown &gt; REAL#0.0);
+
+// Fault Code, Most Fundamental Fault First; A Fault Stays Until Reset
+IF NOT l_xSetupValid THEN
+	
+	o_eFault := EN_PumpFault.InvalidSetup;
+	
+ELSIF NOT i_xOverloadOk THEN
+	
+	o_eFault := EN_PumpFault.Overload;
+	
+END_IF
+
+// Reset on the Rising Edge, Only When the Cause Is Gone
+l_rtReset(
+	CLK	:= i_xReset);
+
+IF	l_rtReset.Q		AND
+	l_xSetupValid	AND
+	i_xOverloadOk	THEN
+	
+	o_eFault := EN_PumpFault.None;
+	
+END_IF
+
+
+
+// --- Speed Reference ---
+
+l_fbRamp(
+	i_xEnable	:= i_xRun AND (o_eFault = EN_PumpFault.None) AND NOT i_xHardStop,
+	i_rTarget	:= LIMIT(REAL#0.0, i_rSpeed, REAL#100.0),
+	i_rRateUp	:= i_stSetup.rRateUp,
+	i_rRateDown	:= i_stSetup.rRateDown);
+
+// A Fault Or A Hard Stop Drops the Reference at Once; It Stays at 0 Until the Ramp Is Also at 0
+IF (o_eFault &lt;&gt; EN_PumpFault.None) OR i_xHardStop THEN
+	
+	l_xLockout := TRUE;
+	
+ELSIF l_fbRamp.o_rOutput &lt;= REAL#0.0 THEN
+	
+	l_xLockout := FALSE;
+	
+END_IF
+
+o_xStopped := l_fbRamp.o_rOutput &lt;= REAL#0.0;
+
+IF l_xLockout THEN
+	
+	o_rSpeed := REAL#0.0;
+	
+ELSE
+	
+	o_rSpeed := l_fbRamp.o_rOutput;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>71c4bbf5-2015-4a7a-a288-dd8329945810</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="EN_ValveStatus" ObjectId="fd458343-0b6f-4c26-8dda-14e227f12540" />
+            <Object Name="EN_ValveFault" ObjectId="29ddb46a-0cbe-4893-9c0c-7ea5063098be" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="8390f245-4fb3-4c82-80a6-475b058de758" />
+            <Object Name="ST_ValveSetup" ObjectId="09dd2fd2-b39f-4d4b-8f1a-2a70d71e963c" />
+            <Object Name="FB_ValveActuator" ObjectId="ede1fa5e-d390-48ef-b0d2-25f379975286" />
+            <Object Name="EN_AlarmClass" ObjectId="032e437b-a55e-4f16-980f-5e69f7fb940c" />
+            <Object Name="ST_AlarmDefinition" ObjectId="465e8656-6022-432c-867e-b1ddfac56698" />
+            <Object Name="ST_AlarmStatus" ObjectId="607888d5-260f-42c0-8e86-d40823496279" />
+            <Object Name="FB_AlarmManager" ObjectId="56f1eaf5-aee1-4fde-a422-0570dc74146e" />
+            <Object Name="GVL_Alarms" ObjectId="d664597f-97b3-4ab2-b77d-2d50267619f5" />
+            <Object Name="FB_Debounce" ObjectId="972ba781-8504-47c4-a99f-6b05e08a967d" />
+            <Object Name="FN_ScaleAnalog" ObjectId="a0f8ee9f-b8c5-49c7-8fb2-1602f9d58851" />
+            <Object Name="FB_Ramp" ObjectId="d0d7654f-5d37-4f28-a52b-6b9b6b046cef" />
+            <Object Name="EN_FillStationState" ObjectId="f806715b-6db6-4cb1-95c6-860fff4a75b9" />
+            <Object Name="GVL_Io" ObjectId="d8bed54d-0c15-4adc-ace3-9d6d3ee0793e" />
+            <Object Name="PRG_Plant" ObjectId="2e25c9ef-f277-4770-800f-4106b13b6a8b" />
+            <Object Name="FB_FillStation" ObjectId="81a1df20-0bfb-4dff-9186-d84794bdda09" />
+            <Object Name="PRG_Main" ObjectId="c09ffb8e-91f4-43bc-8915-35e35edecbd7" />
+            <Object Name="EN_AlarmIdx" ObjectId="eeb108bf-caa0-4b6d-8156-73c676b15304" />
+            <Object Name="EN_OperatingMode" ObjectId="b000096e-e3bd-4f39-b26d-0336757e5d29" />
+            <Object Name="EN_AnalogFault" ObjectId="a5874364-5ab0-4d68-9051-6fa2e47d592c" />
+            <Object Name="EN_PumpFault" ObjectId="95f3962d-f1b5-4d9e-a0a3-ed1b3437beee" />
+            <Object Name="ST_PumpSetup" ObjectId="c64da0d4-b878-47e4-bb11-09f74df19a0f" />
+            <Object Name="ST_FillStationCfg" ObjectId="a36ba527-01c4-4d5a-876b-3890694ed8d1" />
+            <Object Name="ST_FillStationCmd" ObjectId="6a5213be-97e9-4711-8f02-618f4ddbf343" />
+            <Object Name="ST_FillStationStatus" ObjectId="74744282-22dd-4f0a-b0a2-0339da39de27" />
+            <Object Name="GVL_Hmi" ObjectId="eecb22e7-4e17-4d94-9c6c-dd4be51f46c5" />
+            <Object Name="GVL_Sim" ObjectId="ad65f0d0-b480-4fd1-bccb-8260454e6876" />
+            <Object Name="FB_AnalogInput" ObjectId="8ee942d2-6917-4627-9677-bcce2522ddb7" />
+            <Object Name="FB_PumpDrive" ObjectId="71c4bbf5-2015-4a7a-a288-dd8329945810" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

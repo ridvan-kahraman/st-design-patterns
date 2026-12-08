@@ -1,0 +1,931 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="02_inheritance.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Plant" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>5018cc50-c3e6-4f76-b2a6-32ff871df804</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Io">
+            <variable name="g_xP101Contactor">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Contactor Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xP101Feedback">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Contactor Auxiliary Contact</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rP101Speed">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Speed Reference (0 - 100 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xT101AboveDryRun">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Suction Tank T101 Above the Dry Run Level (LSL101)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xM201Contactor">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Agitator M201 Contactor Coil</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xM201Feedback">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Agitator M201 Contactor Auxiliary Contact</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>0d4408b1-c607-4257-a629-bda0c92770b4</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Field Signals of the Feed Pump and the Agitator</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sim">
+            <variable name="g_xEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Active (FALSE on Real Hardware)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_tContactorDelay">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#100ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Feedback Delay</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectP101NoFeedback">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Feedback Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectP101FeedbackStuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Feedback Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectM201NoFeedback">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Feedback Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectM201FeedbackStuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Feedback Always Active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectDryRun">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Suction Tank T101 Below the Dry Run Level</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>2ff635ae-960f-4f64-8aa8-1280f6517f51</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Switch and Fault Injection</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_MotorFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="FeedbackMissing" value="1" />
+                      <value name="FeedbackStuck" value="2" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>FeedbackMissing</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Closed, Feedback Did Not Come Within the Supervision Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>FeedbackStuck</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Open, Feedback Stayed Active Longer Than the Supervision Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>1e4175c4-4cdc-4e7f-aa43-01a542f144ad</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Fault Code</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Motor" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Command (Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Command, Has Priority</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Feedback</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xResetFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Fault (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tFeedbackTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time Until Feedback</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Output</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Fault Active (Summary of o_eFault)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_MotorFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiStarts">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Number of Starts</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_rtStart">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonFeedback">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Supervision</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtRun">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Run Output Edge, Counts the Starts</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Base Motor With Start Stop and Feedback Check</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Start Counter ---
+
+// A Start Counts When the Final Output of the Previous Call Rose, After Derived FBs Ran
+l_rtRun(
+	CLK	:= o_xRun);
+
+IF l_rtRun.Q THEN
+	
+	o_udiStarts := o_udiStarts + UDINT#1;
+	
+END_IF
+
+
+
+// --- Start and Stop ---
+
+l_rtStart(
+	CLK	:= i_xStart);
+
+// Start on Edge, Stop and Fault Have Priority
+IF l_rtStart.Q AND (o_eFault = EN_MotorFault.None) THEN
+	
+	o_xRun := TRUE;
+	
+END_IF
+
+IF i_xStop OR (o_eFault &lt;&gt; EN_MotorFault.None) THEN
+	
+	o_xRun := FALSE;
+	
+END_IF
+
+
+
+// --- Feedback Supervision and Fault ---
+
+// Feedback Must Follow the Output Within the Supervision Time
+l_tonFeedback(
+	IN	:= o_xRun &lt;&gt; i_xFeedback,
+	PT	:= i_tFeedbackTime);
+
+IF l_tonFeedback.Q AND (o_eFault = EN_MotorFault.None) THEN
+	
+	IF o_xRun THEN
+		
+		o_eFault := EN_MotorFault.FeedbackMissing;
+		
+	ELSE
+		
+		o_eFault := EN_MotorFault.FeedbackStuck;
+		
+	END_IF
+	
+	o_xRun := FALSE;
+	
+END_IF
+
+// Reset on the Rising Edge, Only While Feedback Agrees With the Output
+l_rtReset(
+	CLK	:= i_xResetFault);
+
+IF l_rtReset.Q AND (o_xRun = i_xFeedback) THEN
+	
+	o_eFault := EN_MotorFault.None;
+	
+END_IF
+
+o_xFault := o_eFault &lt;&gt; EN_MotorFault.None;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>d2239304-d4c3-48ea-8886-6565d91ef9cc</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_PumpMotor" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_rSpeedSetpoint">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Setpoint (0 - 100 %)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xLevelOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Suction Tank Level Above Dry Run Limit, Pump May Run</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_rSpeedReference">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Reference to the Drive (0 - 100 %)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xDryRunStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stopped by the Dry Run Protection, Cleared by the Next Start</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Extends>FB_Motor</Extends>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump Motor With Speed and Dry Run Protection</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Everything From FB_Motor Runs First ---
+
+SUPER^();
+
+// Added Behaviour: Dry Run Protection and Speed Reference
+IF l_rtStart.Q THEN
+	
+	o_xDryRunStop := FALSE;
+	
+END_IF
+
+IF o_xRun AND NOT i_xLevelOk THEN
+	
+	o_xRun			:= FALSE;
+	o_xDryRunStop	:= TRUE;
+	
+END_IF
+
+IF o_xRun THEN
+	
+	o_rSpeedReference := LIMIT(REAL#0.0, i_rSpeedSetpoint, REAL#100.0);
+	
+ELSE
+	
+	o_rSpeedReference := REAL#0.0;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>393778f8-fad6-482d-92dd-d6c7639824c9</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_AgitatorMotor" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_tMaxRunTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#10s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Agitator Stops After This Time</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xTimeElapsed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stopped by the Run Time Limit</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tonRunTime">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Run Time Limit</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Extends>FB_Motor</Extends>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Agitator Motor With Maximum Run Time</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Agitator Motor With Maximum Run Time ---
+
+SUPER^();
+
+// Added Behaviour: Stop After the Maximum Run Time
+l_tonRunTime(
+	IN	:= o_xRun,
+	PT	:= i_tMaxRunTime);
+
+IF l_tonRunTime.Q THEN
+	
+	o_xRun			:= FALSE;
+	o_xTimeElapsed	:= TRUE;
+	
+ELSIF l_rtStart.Q THEN
+	
+	o_xTimeElapsed	:= FALSE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>87a18ad8-5c0b-42b3-a56a-3bc287cd6292</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbP101">
+                      <type>
+                        <derived name="FB_PumpMotor" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xP101Start">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Start</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xP101Stop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Stop</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rP101Speed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="75.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Speed Setpoint (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbM201">
+                      <type>
+                        <derived name="FB_AgitatorMotor" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Agitator M201</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xM201Start">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Start</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xM201Stop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Stop</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tM201MaxRunTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#3s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Maximum Run Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xResetFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Motor Faults (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Feed Pump P101: Base Inputs Plus the Pump's Own ---
+
+fbP101(
+	i_xStart			:= xP101Start,
+	i_xStop				:= xP101Stop,
+	i_xFeedback			:= GVL_Io.g_xP101Feedback,
+	i_xResetFault		:= xResetFault,
+	i_rSpeedSetpoint	:= rP101Speed,
+	i_xLevelOk			:= GVL_Io.g_xT101AboveDryRun,
+	o_xRun				=&gt; GVL_Io.g_xP101Contactor,
+	o_rSpeedReference	=&gt; GVL_Io.g_rP101Speed);
+
+
+
+// --- Agitator M201: Base Inputs Plus the Agitator's Own ---
+
+fbM201(
+	i_xStart		:= xM201Start,
+	i_xStop			:= xM201Stop,
+	i_xFeedback		:= GVL_Io.g_xM201Feedback,
+	i_xResetFault	:= xResetFault,
+	i_tMaxRunTime	:= tM201MaxRunTime,
+	o_xRun			=&gt; GVL_Io.g_xM201Contactor);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>f02e3e59-a54e-4596-8982-b1b0cf754793</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Plant" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="tonP101On">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Contactor Closing Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonP101Off">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Contactor Opening Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonM201On">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Contactor Closing Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonM201Off">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Contactor Opening Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xP101Closed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> P101 Contactor Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xM201Closed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M201 Contactor Closed</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation of the Contactors and the Suction Tank</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Plant Simulation of the Contactors and the Suction Tank ---
+
+IF GVL_Sim.g_xEnable THEN
+	
+	// Each Contactor Follows Its Coil After the Feedback Delay
+	tonP101On(
+		IN	:= GVL_Io.g_xP101Contactor,
+		PT	:= GVL_Sim.g_tContactorDelay);
+	
+	tonP101Off(
+		IN	:= NOT GVL_Io.g_xP101Contactor,
+		PT	:= GVL_Sim.g_tContactorDelay);
+	
+	tonM201On(
+		IN	:= GVL_Io.g_xM201Contactor,
+		PT	:= GVL_Sim.g_tContactorDelay);
+	
+	tonM201Off(
+		IN	:= NOT GVL_Io.g_xM201Contactor,
+		PT	:= GVL_Sim.g_tContactorDelay);
+	
+	IF tonP101On.Q THEN
+		
+		xP101Closed := TRUE;
+		
+	ELSIF tonP101Off.Q THEN
+		
+		xP101Closed := FALSE;
+		
+	END_IF
+	
+	IF tonM201On.Q THEN
+		
+		xM201Closed := TRUE;
+		
+	ELSIF tonM201Off.Q THEN
+		
+		xM201Closed := FALSE;
+		
+	END_IF
+	
+	// A Missing Feedback Never Comes, A Stuck Feedback Is Always Active
+	GVL_Io.g_xP101Feedback	:=	(xP101Closed AND NOT GVL_Sim.g_xInjectP101NoFeedback)	OR
+								GVL_Sim.g_xInjectP101FeedbackStuck;
+	
+	GVL_Io.g_xM201Feedback	:=	(xM201Closed AND NOT GVL_Sim.g_xInjectM201NoFeedback)	OR
+								GVL_Sim.g_xInjectM201FeedbackStuck;
+	
+	// The Dry Run Switch Reads TRUE While Healthy
+	GVL_Io.g_xT101AboveDryRun := NOT GVL_Sim.g_xInjectDryRun;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6a3d447c-e3c8-4018-a1b4-9fde6e0bacb7</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="FB_Motor" ObjectId="d2239304-d4c3-48ea-8886-6565d91ef9cc" />
+            <Object Name="FB_PumpMotor" ObjectId="393778f8-fad6-482d-92dd-d6c7639824c9" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="5018cc50-c3e6-4f76-b2a6-32ff871df804" />
+            <Object Name="FB_AgitatorMotor" ObjectId="87a18ad8-5c0b-42b3-a56a-3bc287cd6292" />
+            <Object Name="PRG_Main" ObjectId="f02e3e59-a54e-4596-8982-b1b0cf754793" />
+            <Object Name="EN_MotorFault" ObjectId="1e4175c4-4cdc-4e7f-aa43-01a542f144ad" />
+            <Object Name="GVL_Io" ObjectId="0d4408b1-c607-4257-a629-bda0c92770b4" />
+            <Object Name="GVL_Sim" ObjectId="2ff635ae-960f-4f64-8aa8-1280f6517f51" />
+            <Object Name="PRG_Plant" ObjectId="6a3d447c-e3c8-4018-a1b4-9fde6e0bacb7" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

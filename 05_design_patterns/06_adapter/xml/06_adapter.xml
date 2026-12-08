@@ -1,0 +1,1468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="06_adapter.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Plant" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>f3901c15-5eba-4553-9f4d-62a57f246eff</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Io">
+            <variable name="g_xM101Contactor">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M101 Contactor Coil, Off = Stopped</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xM101Feedback">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M101 Contactor Auxiliary Contact</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_stP101Telegram">
+              <type>
+                <derived name="ST_VfdTelegram" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 Drive Process Data</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>0b0ebfdd-28cf-43ec-a6fc-7925d23e068f</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Field Signals of the Mixer and the Feed Pump Drive</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sim">
+            <variable name="g_xEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Active (FALSE on Real Hardware)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_tContactorDelay">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#100ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Feedback Delay</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rDriveRamp">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="250.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Ramp (0.1 Hz Per Second)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectP101DriveFault">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Sets Its Fault Bit Until Reset With the Flag Off</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectP101NotReady">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Clears Its Ready Bit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectM101NoFeedback">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> M101 Feedback Never Comes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectM101FeedbackStuck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> M101 Feedback Always Active</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>fbaa6578-3bc3-4db9-8d2e-d172d8a41604</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Switch and Fault Injection</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_MotorIdx">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="FeedPump" value="1" />
+                      <value name="Mixer" value="2" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>FeedPump</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Mixer</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M101</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>3abc90d3-cf67-4bd7-a0d3-1554b6f6a013</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Index In the Motor List</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_VfdTelegram">
+                <baseType>
+                  <struct>
+                    <variable name="wControl">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Out: Bit 0 = Run, Bit 1 = Reverse, Bit 7 = Fault Reset</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="iSetpoint">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Out: Frequency Setpoint (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="wStatus">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> In: Bit 0 = Ready, Bit 1 = Running, Bit 3 = Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="iActual">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> In: Actual Frequency (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>7945bae1-e5c6-4b6c-8ba0-acede2b3da99</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Process Data of One Drive</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+              <Interface name="I_Motor" ObjectId="bf33c3ac-70f4-45d3-9c1f-f8f1456d614e">
+                <Methods>
+                  <Method name="Start" ObjectId="dcf9a06e-ef3f-4e01-92e0-31350895f6a5">
+                    <interface>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start the Motor</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                  <Method name="Stop" ObjectId="c08ad33c-2cfa-48ab-83ed-9acd5f06d8c2">
+                    <interface>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Motor</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                  <Method name="SetSpeed" ObjectId="09611d10-4f26-4ad8-bb66-d4715313ec0f">
+                    <interface>
+                      <inputVars>
+                        <variable name="i_rPercent">
+                          <type>
+                            <REAL />
+                          </type>
+                          <documentation>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed (0 - 100 %)</xhtml>
+                          </documentation>
+                        </variable>
+                      </inputVars>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Set the Speed In Percent</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                  <Method name="Reset" ObjectId="3a144b79-79e3-4369-b02f-b1ed03553130">
+                    <interface>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Motor Fault</xhtml>
+                      </documentation>
+                    </interface>
+                    <addData />
+                  </Method>
+                </Methods>
+                <Properties>
+                  <Property name="IsRunning" ObjectId="a98e0879-5e93-4f3c-a095-3d9bd98feb43">
+                    <interface>
+                      <returnType>
+                        <BOOL />
+                      </returnType>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Running Feedback</xhtml>
+                      </documentation>
+                    </interface>
+                    <GetAccessor />
+                    <addData />
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Running Feedback</xhtml>
+                    </documentation>
+                  </Property>
+                  <Property name="HasFault" ObjectId="0b28a0f4-8535-4572-975c-5b216c5847f6">
+                    <interface>
+                      <returnType>
+                        <BOOL />
+                      </returnType>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Cannot Run Because of A Fault</xhtml>
+                      </documentation>
+                    </interface>
+                    <GetAccessor />
+                    <addData />
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Cannot Run Because of A Fault</xhtml>
+                    </documentation>
+                  </Property>
+                </Properties>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Common Motor Contract Used by the Station</xhtml>
+                </documentation>
+                <addData />
+              </Interface>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_LegacyVfd" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_wControlWord">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bit 0 = Run, Bit 1 = Reverse, Bit 7 = Fault Reset</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_iFrequencyTenths">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Frequency Setpoint (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_wStatusWord">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bit 0 = Ready, Bit 1 = Running, Bit 3 = Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_iActualTenths">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actual Frequency (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <inOutVars>
+                    <variable name="io_stTelegram">
+                      <type>
+                        <derived name="ST_VfdTelegram" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Process Data of the Drive</xhtml>
+                      </documentation>
+                    </variable>
+                  </inOutVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Existing Drive Block With A Control Word Interface</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Words to and From the Drive ---
+
+io_stTelegram.wControl	:= i_wControlWord;
+io_stTelegram.iSetpoint	:= i_iFrequencyTenths;
+o_wStatusWord			:= io_stTelegram.wStatus;
+o_iActualTenths			:= io_stTelegram.iActual;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b75fe34c-b492-4a80-82aa-4eb5cc30473b</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_VfdAdapter" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_rMaxFrequency">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="50" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Frequency at 100 % (Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_wControlWord">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Control Word Sent to the Drive</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_iFrequencyTenths">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Frequency Setpoint Sent to the Drive (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xDriveFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Reports A Fault (Status Bit 3)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xDriveNotReady">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Not Ready (Status Bit 0 Off)</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <inOutVars>
+                    <variable name="io_stTelegram">
+                      <type>
+                        <derived name="ST_VfdTelegram" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Process Data of the Drive</xhtml>
+                      </documentation>
+                    </variable>
+                  </inOutVars>
+                  <localVars>
+                    <variable name="l_fbDrive">
+                      <type>
+                        <derived name="FB_LegacyVfd" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> The Wrapped Legacy Block</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Fault Or Not Ready</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars constant="true">
+                    <variable name="c_rDriveMaxTenths">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="500.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Setpoint the Drive Accepts (0.1 Hz = 50 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_Motor</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Makes the Legacy Drive Look Like An I_Motor</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Makes the Legacy Drive Look Like An I_Motor ---
+
+l_fbDrive(
+	i_wControlWord		:= o_wControlWord,
+	i_iFrequencyTenths	:= o_iFrequencyTenths,
+	io_stTelegram		:= io_stTelegram);
+
+// The Reset Bit Goes Out for One Call Only
+o_wControlWord.7 := FALSE;
+
+
+
+// --- Fault Translation: Two Status Bits Become One HasFault ---
+
+o_xDriveFault		:= l_fbDrive.o_wStatusWord.3;
+o_xDriveNotReady	:= NOT l_fbDrive.o_wStatusWord.0;
+l_xFault			:= o_xDriveFault OR o_xDriveNotReady;
+
+IF l_xFault THEN
+	
+	o_wControlWord.0 := FALSE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Start" ObjectId="d9381bfc-7608-4e4a-a767-ba1671a2bf96">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Set the Run Bit, Refused While Faulted</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Set the Run Bit, Refused While Faulted ---
+
+IF NOT l_xFault THEN
+	
+	o_wControlWord.0 := TRUE;
+	
+END_IF
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Stop" ObjectId="e93ed685-c086-46b9-b4f2-99f07590cadc">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Clear the Run Bit</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Clear the Run Bit ---
+
+o_wControlWord.0 := FALSE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="SetSpeed" ObjectId="716fa210-406f-408c-ac03-ad41a2e28c95">
+                      <interface>
+                        <inputVars>
+                          <variable name="i_rPercent">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed (0 - 100 %)</xhtml>
+                            </documentation>
+                          </variable>
+                        </inputVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Translate Percent to Tenths of A Hertz</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Translate Percent to Tenths of A Hertz ---
+
+// Clamp to the Drive Maximum, So A Larger i_rMaxFrequency Cannot Ask for More Than the Drive Runs
+o_iFrequencyTenths := REAL_TO_INT(LIMIT(REAL#0.0, LIMIT(REAL#0.0, i_rPercent, REAL#100.0) * i_rMaxFrequency / REAL#10.0, c_rDriveMaxTenths));
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Reset" ObjectId="8d31743e-e604-4e3b-a8c0-c643ad0fcf9d">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Send the Fault Reset Bit for One Call</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Bit 7 Goes Out With the Next Call of the Adapter ---
+
+o_wControlWord.7 := TRUE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="IsRunning" ObjectId="8bd58f9f-ffd0-4a72-97e4-a752cf3b0c14">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Running Bit of the Status Word</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Running Bit Without Fault Bit of the Status Word ---
+
+// A Faulted Drive Does Not Count As Running, Even If the Running Bit Is Still Set
+IsRunning := l_fbDrive.o_wStatusWord.1 AND NOT l_fbDrive.o_wStatusWord.3;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="HasFault" ObjectId="8a3cbfb5-c7e6-42d2-858f-8f2825d75a16">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Cannot Run Because of A Fault</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Drive Fault Or Not Ready ---
+
+HasFault := l_xFault;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>0e60de7c-2d80-42b1-ba66-cdeae609d69a</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_DirectStarter" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Auxiliary Contact</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tFeedbackTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time Feedback May Differ From the Contactor</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xContactor">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Coil</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xFeedbackMissing">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Closed, Feedback Did Not Come</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xFeedbackStuck">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Off, Feedback Stayed Active</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tonMismatch">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Differs From the Contactor</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+                      <Inheritance>
+                        <Implements>I_Motor</Implements>
+                      </Inheritance>
+                    </data>
+                  </addData>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fixed Speed Motor With Contactor</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Feedback Supervision ---
+
+l_tonMismatch(
+	IN	:= o_xContactor &lt;&gt; i_xFeedback,
+	PT	:= i_tFeedbackTime);
+
+IF l_tonMismatch.Q THEN
+	
+	IF o_xContactor THEN
+		
+		o_xFeedbackMissing := TRUE;
+		
+	ELSE
+		
+		o_xFeedbackStuck := TRUE;
+		
+	END_IF
+	
+END_IF
+
+IF o_xFeedbackMissing OR o_xFeedbackStuck THEN
+	
+	o_xContactor := FALSE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Start" ObjectId="a335a47a-0bfb-4380-a214-8521602bd91e">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Close the Contactor, Refused While Faulted</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Close the Contactor, Refused While Faulted ---
+
+IF NOT o_xFeedbackMissing AND NOT o_xFeedbackStuck THEN
+	
+	o_xContactor := TRUE;
+	
+END_IF
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Stop" ObjectId="e8fd6dde-27a1-42d8-867d-fc08473ceb7a">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Open the Contactor</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Open the Contactor ---
+
+o_xContactor := FALSE;
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="SetSpeed" ObjectId="b671e320-17c0-47e8-b643-ac207b27b8fa">
+                      <interface>
+                        <inputVars>
+                          <variable name="i_rPercent">
+                            <type>
+                              <REAL />
+                            </type>
+                            <documentation>
+                              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed (0 - 100 %), Not Used</xhtml>
+                            </documentation>
+                          </variable>
+                        </inputVars>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fixed Speed: The Request Is Ignored</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- A Direct Starter Has One Speed Only ---
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="Reset" ObjectId="3f29483f-a3d7-4e0e-ae0c-a029a227ce34">
+                      <interface>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Clear the Fault While the Feedback Agrees With the Contactor</xhtml>
+                        </documentation>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- A Stuck Feedback Keeps the Fault ---
+
+IF o_xContactor = i_xFeedback THEN
+	
+	o_xFeedbackMissing	:= FALSE;
+	o_xFeedbackStuck	:= FALSE;
+	
+END_IF
+</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="IsRunning" ObjectId="dcabd80b-d69a-4d43-969c-a1510167bff8">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Contactor Feedback</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read Contactor Feedback ---
+
+IsRunning := i_xFeedback;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/property" handleUnknown="implementation">
+                    <Property name="HasFault" ObjectId="7698b122-90b4-4e56-9580-986c107679b0">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Cannot Run Because of A Fault</xhtml>
+                        </documentation>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers />
+                          </data>
+                        </addData>
+                      </interface>
+                      <GetAccessor>
+                        <interface />
+                        <body>
+                          <ST>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Read the Starter Fault ---
+
+HasFault := o_xFeedbackMissing OR o_xFeedbackStuck;
+</xhtml>
+                          </ST>
+                        </body>
+                        <addData />
+                      </GetAccessor>
+                      <addData />
+                    </Property>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>686bf2a7-5dca-4b72-9bf0-5b45bde598f6</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbFeedPump">
+                      <type>
+                        <derived name="FB_VfdAdapter" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feed Pump P101 on the Legacy Drive</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbMixer">
+                      <type>
+                        <derived name="FB_DirectStarter" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M101 With Contactor</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="aiMotors">
+                      <type>
+                        <array>
+                          <dimension lower="EN_MotorIdx.FeedPump" upper="EN_MotorIdx.Mixer" />
+                          <baseType>
+                            <derived name="I_Motor" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Both Motors Seen Through One Interface</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="eMotor">
+                      <type>
+                        <derived name="EN_MotorIdx" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motor Loop Variable</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiRunning">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motors Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiFaulted">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Motors With A Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Run All Motors</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rSpeed">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="75" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed Request (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Motor Faults (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtRun">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rising Edge of Run</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="ftRun">
+                      <type>
+                        <derived name="F_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Falling Edge of Run</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Edge of Reset</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Station Code Uses Only I_Motor, the Adapter Hides the Control Word ---
+
+aiMotors[EN_MotorIdx.FeedPump]	:= fbFeedPump;
+aiMotors[EN_MotorIdx.Mixer]		:= fbMixer;
+
+rtRun(
+	CLK	:= xRun);
+
+ftRun(
+	CLK	:= xRun);
+
+rtReset(
+	CLK	:= xReset);
+
+// Start and Stop Only on Edges, So A Reset Never Restarts A Motor by Itself
+uiRunning	:= 0;
+uiFaulted	:= 0;
+
+FOR eMotor := EN_MotorIdx.FeedPump TO EN_MotorIdx.Mixer DO
+	
+	aiMotors[eMotor].SetSpeed(
+		i_rPercent	:= rSpeed);
+	
+	IF rtReset.Q THEN
+		
+		aiMotors[eMotor].Reset();
+		
+	END_IF
+	
+	IF rtRun.Q THEN
+		
+		aiMotors[eMotor].Start();
+		
+	ELSIF ftRun.Q THEN
+		
+		aiMotors[eMotor].Stop();
+		
+	END_IF
+	
+	IF aiMotors[eMotor].IsRunning THEN
+		
+		uiRunning := uiRunning + UINT#1;
+		
+	END_IF
+	
+	IF aiMotors[eMotor].HasFault THEN
+		
+		uiFaulted := uiFaulted + UINT#1;
+		
+	END_IF
+	
+END_FOR
+
+
+
+// --- Cyclic Calls: Commands Above Go Out This Cycle ---
+
+fbFeedPump(
+	io_stTelegram	:= GVL_Io.g_stP101Telegram);
+
+fbMixer(
+	i_xFeedback		:= GVL_Io.g_xM101Feedback,
+	o_xContactor	=&gt; GVL_Io.g_xM101Contactor);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>25fc40bc-a96e-47c8-a156-098cdf9b6d60</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Plant" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="tonM101On">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M101 Contactor Closing Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonM101Off">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M101 Contactor Opening Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xM101Closed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M101 Contactor Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDriveFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Fault Latched Until Reset</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDriveReady">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Ready</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDriveRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drive Runs Its Motor</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rActual">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actual Frequency (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rTarget">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ramp Target Frequency (0.1 Hz)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tNow">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tLastCall">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rDeltaSeconds">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Seconds Since the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Time Yet</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation of the Mixer Contactor and the Feed Pump Drive</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Plant Simulation of the Mixer Contactor and the Feed Pump Drive ---
+
+IF GVL_Sim.g_xEnable THEN
+	
+	tNow := TIME();
+	
+	IF xFirstCall THEN
+		
+		rDeltaSeconds	:= 0;
+		xFirstCall		:= FALSE;
+		
+	ELSE
+		
+		rDeltaSeconds := TIME_TO_REAL(tNow - tLastCall) / REAL#1000.0;
+		
+	END_IF
+	
+	tLastCall := tNow;
+	
+	// The Contactor Follows Its Coil After the Feedback Delay
+	tonM101On(
+		IN	:= GVL_Io.g_xM101Contactor,
+		PT	:= GVL_Sim.g_tContactorDelay);
+	
+	tonM101Off(
+		IN	:= NOT GVL_Io.g_xM101Contactor,
+		PT	:= GVL_Sim.g_tContactorDelay);
+	
+	IF tonM101On.Q THEN
+		
+		xM101Closed := TRUE;
+		
+	ELSIF tonM101Off.Q THEN
+		
+		xM101Closed := FALSE;
+		
+	END_IF
+	
+	GVL_Io.g_xM101Feedback	:=	(xM101Closed AND NOT GVL_Sim.g_xInjectM101NoFeedback)	OR
+								GVL_Sim.g_xInjectM101FeedbackStuck;
+	
+	// Drive Fault Latches; the Reset Bit Clears It Only When the Cause Is Gone
+	IF GVL_Sim.g_xInjectP101DriveFault THEN
+		
+		xDriveFault := TRUE;
+		
+	ELSIF GVL_Io.g_stP101Telegram.wControl.7 THEN
+		
+		xDriveFault := FALSE;
+		
+	END_IF
+	
+	xDriveReady	:= NOT GVL_Sim.g_xInjectP101NotReady;
+	xDriveRun	:= GVL_Io.g_stP101Telegram.wControl.0 AND xDriveReady AND NOT xDriveFault;
+	
+	// The Drive Ramps Its Frequency; It Stops Itself on A Fault
+	IF xDriveRun THEN
+		
+		rTarget := INT_TO_REAL(LIMIT(INT#0, GVL_Io.g_stP101Telegram.iSetpoint, INT#500));
+		
+	ELSE
+		
+		rTarget := 0;
+		
+	END_IF
+	
+	IF rActual &lt; rTarget THEN
+		
+		rActual := MIN(rActual + (GVL_Sim.g_rDriveRamp * rDeltaSeconds), rTarget);
+		
+	ELSIF rActual &gt; rTarget THEN
+		
+		rActual := MAX(rActual - (GVL_Sim.g_rDriveRamp * rDeltaSeconds), rTarget);
+		
+	END_IF
+	
+	GVL_Io.g_stP101Telegram.iActual		:= REAL_TO_INT(rActual);
+	GVL_Io.g_stP101Telegram.wStatus.0	:= xDriveReady;
+	GVL_Io.g_stP101Telegram.wStatus.1	:= rActual &gt; REAL#0.0;
+	GVL_Io.g_stP101Telegram.wStatus.3	:= xDriveFault;
+	
+ELSE
+	
+	// Switched Off: No Time Jump When It Comes Back
+	xFirstCall := TRUE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>cbb4c179-eb1e-4c47-9166-c4b0548a8682</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="I_Motor" ObjectId="bf33c3ac-70f4-45d3-9c1f-f8f1456d614e">
+              <Object Name="Start" ObjectId="dcf9a06e-ef3f-4e01-92e0-31350895f6a5" />
+              <Object Name="Stop" ObjectId="c08ad33c-2cfa-48ab-83ed-9acd5f06d8c2" />
+              <Object Name="SetSpeed" ObjectId="09611d10-4f26-4ad8-bb66-d4715313ec0f" />
+              <Object Name="IsRunning" ObjectId="a98e0879-5e93-4f3c-a095-3d9bd98feb43" />
+              <Object Name="Reset" ObjectId="3a144b79-79e3-4369-b02f-b1ed03553130" />
+              <Object Name="HasFault" ObjectId="0b28a0f4-8535-4572-975c-5b216c5847f6" />
+            </Object>
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="f3901c15-5eba-4553-9f4d-62a57f246eff" />
+            <Object Name="FB_LegacyVfd" ObjectId="b75fe34c-b492-4a80-82aa-4eb5cc30473b" />
+            <Object Name="FB_VfdAdapter" ObjectId="0e60de7c-2d80-42b1-ba66-cdeae609d69a">
+              <Object Name="Start" ObjectId="d9381bfc-7608-4e4a-a767-ba1671a2bf96" />
+              <Object Name="Stop" ObjectId="e93ed685-c086-46b9-b4f2-99f07590cadc" />
+              <Object Name="SetSpeed" ObjectId="716fa210-406f-408c-ac03-ad41a2e28c95" />
+              <Object Name="IsRunning" ObjectId="8bd58f9f-ffd0-4a72-97e4-a752cf3b0c14" />
+              <Object Name="Reset" ObjectId="8d31743e-e604-4e3b-a8c0-c643ad0fcf9d" />
+              <Object Name="HasFault" ObjectId="8a3cbfb5-c7e6-42d2-858f-8f2825d75a16" />
+            </Object>
+            <Object Name="FB_DirectStarter" ObjectId="686bf2a7-5dca-4b72-9bf0-5b45bde598f6">
+              <Object Name="Start" ObjectId="a335a47a-0bfb-4380-a214-8521602bd91e" />
+              <Object Name="Stop" ObjectId="e8fd6dde-27a1-42d8-867d-fc08473ceb7a" />
+              <Object Name="SetSpeed" ObjectId="b671e320-17c0-47e8-b643-ac207b27b8fa" />
+              <Object Name="IsRunning" ObjectId="dcabd80b-d69a-4d43-969c-a1510167bff8" />
+              <Object Name="Reset" ObjectId="3f29483f-a3d7-4e0e-ae0c-a029a227ce34" />
+              <Object Name="HasFault" ObjectId="7698b122-90b4-4e56-9580-986c107679b0" />
+            </Object>
+            <Object Name="PRG_Main" ObjectId="25fc40bc-a96e-47c8-a156-098cdf9b6d60" />
+            <Object Name="EN_MotorIdx" ObjectId="3abc90d3-cf67-4bd7-a0d3-1554b6f6a013" />
+            <Object Name="ST_VfdTelegram" ObjectId="7945bae1-e5c6-4b6c-8ba0-acede2b3da99" />
+            <Object Name="GVL_Io" ObjectId="0b0ebfdd-28cf-43ec-a6fc-7925d23e068f" />
+            <Object Name="GVL_Sim" ObjectId="fbaa6578-3bc3-4db9-8d2e-d172d8a41604" />
+            <Object Name="PRG_Plant" ObjectId="cbb4c179-eb1e-4c47-9166-c4b0548a8682" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
