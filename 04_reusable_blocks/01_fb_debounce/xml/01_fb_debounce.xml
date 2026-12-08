@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="01_fb_debounce.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>69565851-80b4-4ac2-8dcc-f491770b6048</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_Debounce" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xRaw">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Input Signal</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tOnDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#50ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time the Input Must Stay TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tOffDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#50ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time the Input Must Stay FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xOut">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filtered Signal</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiBounces">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Changes That Were Filtered Out</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_tonOn">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonOff">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Off Delay</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xLastRaw">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Input of the Previous Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Digital Input Filter With Separate on and Off Delays</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Digital Input Filter With Separate on and Off Delays ---
+
+l_tonOn(
+	IN	:= i_xRaw AND NOT o_xOut,
+	PT	:= i_tOnDelay);
+
+l_tonOff(
+	IN	:= NOT i_xRaw AND o_xOut,
+	PT	:= i_tOffDelay);
+
+// Count A Raw Change That Did Not Survive Its Delay
+IF (i_xRaw &lt;&gt; l_xLastRaw) AND (i_xRaw = o_xOut) THEN
+	
+	o_udiBounces := o_udiBounces + UDINT#1;
+	
+END_IF
+
+IF l_tonOn.Q THEN
+	
+	o_xOut := TRUE;
+	
+ELSIF l_tonOff.Q THEN
+	
+	o_xOut := FALSE;
+	
+END_IF
+
+l_xLastRaw := i_xRaw;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>2ba232ec-3b4b-4f34-8d82-9f2a12bb20ad</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbLevelSwitch">
+                      <type>
+                        <derived name="FB_Debounce" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank T100 Float Switch, Slow Return Against Waves</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbDoorSwitch">
+                      <type>
+                        <derived name="FB_Debounce" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cabinet Door Switch, Fast Response</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xLevelBelowHighRaw">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Float Switch, TRUE = Level Below High</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDoorClosedRaw">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw Door Switch, TRUE = Door Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xLevelBelowHigh">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filtered Float Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xDoorClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filtered Door Switch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tLevelOnDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Must Stay Below High This Long Before It Counts As Healthy</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tLevelOffDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#200ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Above High This Long Trips the Signal</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tDoorDelay">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#20ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Door Filter Time, Both Directions</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Fail Safe Signals: After a Start the Filtered Output Is FALSE (Tripped) Until the on Delay Has Passed ---
+
+fbLevelSwitch(
+	i_xRaw		:= xLevelBelowHighRaw,
+	i_tOnDelay	:= tLevelOnDelay,
+	i_tOffDelay	:= tLevelOffDelay,
+	o_xOut		=&gt; xLevelBelowHigh);
+
+fbDoorSwitch(
+	i_xRaw		:= xDoorClosedRaw,
+	i_tOnDelay	:= tDoorDelay,
+	i_tOffDelay	:= tDoorDelay,
+	o_xOut		=&gt; xDoorClosed);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>0dce4d06-4639-4769-87f7-2f0c94ff4de0</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="FB_Debounce" ObjectId="2ba232ec-3b4b-4f34-8d82-9f2a12bb20ad" />
+            <Object Name="PRG_Main" ObjectId="0dce4d06-4639-4769-87f7-2f0c94ff4de0" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="69565851-80b4-4ac2-8dcc-f491770b6048" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

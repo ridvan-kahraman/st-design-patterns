@@ -1,0 +1,1211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="01_state_machine.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="PLCWinNT">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Plant" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>74f516a5-6d00-42b1-ae09-53b65420a1c7</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Io">
+            <variable name="g_rLevel">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Tank Level (%), Already Scaled</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLevelSignalOk">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Signal In Range</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInletValve">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V101 Inlet Valve Coil, Off = Closed</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xDrainValve">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V102 Drain Valve Coil, Off = Closed</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>63210e1a-22e1-49b7-9292-7d526d55efbb</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Field Signals of Tank T100</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sim">
+            <variable name="g_xEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Active (FALSE on Real Hardware)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rFillRate">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="20.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Rise With the Inlet Open (%/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rDrainRate">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="30.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Fall With the Drain Open (%/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectNoInflow">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Open, Level Does Not Rise</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectDrainBlocked">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Open, Level Does Not Fall</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xInjectLevelSignalBad">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Signal Out of Range</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>e0a8b0bf-0d69-4db7-84de-a6c126af3669</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation Switch and Fault Injection</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_FillSequenceState">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Idle" value="0" />
+                      <value name="CheckReady" value="10" />
+                      <value name="PreDrain" value="15" />
+                      <value name="Filling" value="20" />
+                      <value name="Settling" value="30" />
+                      <value name="Draining" value="40" />
+                      <value name="Done" value="50" />
+                      <value name="Held" value="60" />
+                      <value name="Stopped" value="70" />
+                      <value name="Fault" value="90" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Idle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Waiting for Start</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>CheckReady</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Decides: Tank Empty Or Leftover</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>PreDrain</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Open Until the Leftover Is Gone</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Filling</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Open Until Batch Level</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Settling</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Wait for the Surface to Calm</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Draining</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Open Until Empty</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Done</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Finished</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Held</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Paused by the Operator</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Stopped</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Stopped by the Operator</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safe State, Left Only by Reset</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>36202bae-f5f1-480d-bd2d-42113fd63cfd</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> States of the Batch Fill Sequence</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_FillSequenceFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="None" value="0" />
+                      <value name="LevelSignalBad" value="1" />
+                      <value name="InvalidCfg" value="2" />
+                      <value name="PreDrainTimeout" value="3" />
+                      <value name="FillTimeout" value="4" />
+                      <value name="DrainTimeout" value="5" />
+                      <value name="UnknownState" value="6" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>None</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>LevelSignalBad</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> LT101 Signal Out of Range Or Wire Broken</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>InvalidCfg</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Configuration Outside the Allowed Limits</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>PreDrainTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Leftover Not Drained In Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>FillTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Level Not Reached In Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>DrainTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Not Empty In Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>UnknownState</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> State Value Outside the Enum</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>f29273f6-22a7-45d2-a756-c9cc326989ba</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Code of the Batch Fill Sequence</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="ST_FillSequenceCfg">
+                <baseType>
+                  <struct>
+                    <variable name="rEmptyLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Counts As Empty Below This Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rBatchLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="60.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level to Fill to (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tSettleTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Settling Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tPreDrainTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#10s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In PreDrain</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tFillTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#10s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In Filling</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tDrainTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#10s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Max Time In Draining</xhtml>
+                      </documentation>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>59df668f-5410-43e0-8f13-d97e5414954d</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Levels, Settle Time and Step Timeouts of the Fill Sequence</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_FillSequence" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start A Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xHold">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold the Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xResume">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Resume the Held Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Batch (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Fault (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xLevelSignalOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Signal In Range</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_stCfg">
+                      <type>
+                        <derived name="ST_FillSequenceCfg" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Levels, Settle Time and Step Timeouts</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_eState">
+                      <type>
+                        <derived name="EN_FillSequenceState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_FillSequenceFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> First Fault Since the Last Reset</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xInletValve">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inlet Valve Open</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xDrainValve">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drain Valve Open</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiBatches">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Finished Batches</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiAborted">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batches Stopped by the Operator</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_rtStart">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtHold">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtResume">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Resume Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtStop">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonState">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time In the Active State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonSettle">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Settling Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tStateTimeout">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Timeout of the Active State (T#0S = None)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eTimeoutFault">
+                      <type>
+                        <derived name="EN_FillSequenceFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Code If the Active State Times Out</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eNewFault">
+                      <type>
+                        <derived name="EN_FillSequenceFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Found This Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eLastState">
+                      <type>
+                        <derived name="EN_FillSequenceState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State of the Previous Cycle</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xStateEntry">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> First Cycle of A State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eResumeState">
+                      <type>
+                        <derived name="EN_FillSequenceState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State to Resume After Held</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xCfgValid">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Configuration Inside the Allowed Limits</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Holdable Step Is Active (PreDrain to Draining)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xStopAllowed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Accepted: CheckReady, A Running Step Or Held</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars constant="true">
+                    <variable name="c_rEmptyLevelMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="10.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Allowed Empty Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_rBatchLevelMax">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="95.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Allowed Batch Level (%)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Fill Sequence: State Machine With Hold, Stop and Fault</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Command Edges and Configuration Check ---
+
+l_rtStart(
+	CLK	:= i_xStart);
+
+l_rtHold(
+	CLK	:= i_xHold);
+
+l_rtResume(
+	CLK	:= i_xResume);
+
+l_rtStop(
+	CLK	:= i_xStop);
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+l_xCfgValid	:=	(i_stCfg.rEmptyLevel &gt;= REAL#0.0)			AND
+				(i_stCfg.rEmptyLevel &lt;= c_rEmptyLevelMax)	AND
+				(i_stCfg.rBatchLevel &gt; i_stCfg.rEmptyLevel)	AND
+				(i_stCfg.rBatchLevel &lt;= c_rBatchLevelMax)	AND
+				(i_stCfg.tSettleTime &gt; T#0S)				AND
+				(i_stCfg.tPreDrainTimeout &gt; T#0S)			AND
+				(i_stCfg.tFillTimeout &gt; T#0S)				AND
+				(i_stCfg.tDrainTimeout &gt; T#0S);
+
+
+
+// --- State Entry and Timers ---
+
+// Entry Action: Every State Change Restarts the State Timer and the Settle Timer
+l_xStateEntry	:= o_eState &lt;&gt; l_eLastState;
+l_eLastState	:= o_eState;
+
+CASE o_eState OF
+	
+	EN_FillSequenceState.PreDrain:
+		
+		l_tStateTimeout	:= i_stCfg.tPreDrainTimeout;
+		l_eTimeoutFault	:= EN_FillSequenceFault.PreDrainTimeout;
+		
+	EN_FillSequenceState.Filling:
+		
+		l_tStateTimeout	:= i_stCfg.tFillTimeout;
+		l_eTimeoutFault	:= EN_FillSequenceFault.FillTimeout;
+		
+	EN_FillSequenceState.Draining:
+		
+		l_tStateTimeout	:= i_stCfg.tDrainTimeout;
+		l_eTimeoutFault	:= EN_FillSequenceFault.DrainTimeout;
+	
+ELSE
+	
+	// Waiting States, CheckReady and Settling Have No Timeout
+	l_tStateTimeout	:= T#0S;
+	l_eTimeoutFault	:= EN_FillSequenceFault.None;
+	
+END_CASE
+
+l_tonState(
+	IN	:= (l_tStateTimeout &gt; T#0S) AND NOT l_xStateEntry,
+	PT	:= l_tStateTimeout);
+
+l_tonSettle(
+	IN	:= (o_eState = EN_FillSequenceState.Settling) AND NOT l_xStateEntry,
+	PT	:= i_stCfg.tSettleTime);
+
+l_xRunning	:=	(o_eState = EN_FillSequenceState.PreDrain)	OR
+				(o_eState = EN_FillSequenceState.Filling)	OR
+				(o_eState = EN_FillSequenceState.Settling)	OR
+				(o_eState = EN_FillSequenceState.Draining);
+
+l_xStopAllowed	:=	l_xRunning										OR
+					(o_eState = EN_FillSequenceState.CheckReady)	OR
+					(o_eState = EN_FillSequenceState.Held);
+
+
+
+// --- Transitions Valid In Every State ---
+
+// Fault Causes In Priority Order: Signal, Configuration, Timeout
+IF NOT i_xLevelSignalOk THEN
+	
+	l_eNewFault := EN_FillSequenceFault.LevelSignalBad;
+	
+ELSIF NOT l_xCfgValid THEN
+	
+	l_eNewFault := EN_FillSequenceFault.InvalidCfg;
+	
+ELSIF l_tonState.Q THEN
+	
+	l_eNewFault := l_eTimeoutFault;
+	
+ELSE
+	
+	l_eNewFault := EN_FillSequenceFault.None;
+	
+END_IF
+
+// A Fault Wins Over Every Command
+IF		(o_eState &lt;&gt; EN_FillSequenceState.Fault)	AND
+		(l_eNewFault &lt;&gt; EN_FillSequenceFault.None)	THEN
+	
+	o_eFault	:= l_eNewFault;
+	o_eState	:= EN_FillSequenceState.Fault;
+	
+ELSIF l_rtStop.Q AND l_xStopAllowed THEN
+	
+	o_udiAborted	:= o_udiAborted + UDINT#1;
+	o_eState		:= EN_FillSequenceState.Stopped;
+	
+ELSIF l_rtHold.Q AND l_xRunning THEN
+	
+	l_eResumeState	:= o_eState;
+	o_eState		:= EN_FillSequenceState.Held;
+	
+END_IF
+
+
+
+// --- State Machine ---
+
+CASE o_eState OF
+	
+	EN_FillSequenceState.Idle,
+	EN_FillSequenceState.Done,
+	EN_FillSequenceState.Stopped:
+		
+		IF l_rtStart.Q THEN
+			
+			o_eState := EN_FillSequenceState.CheckReady;
+			
+		END_IF
+		
+	EN_FillSequenceState.CheckReady:
+		
+		// Leftover From A Previous Batch Is Drained First
+		IF i_rLevel &lt; i_stCfg.rEmptyLevel THEN
+			
+			o_eState := EN_FillSequenceState.Filling;
+			
+		ELSE
+			
+			o_eState := EN_FillSequenceState.PreDrain;
+			
+		END_IF
+		
+	EN_FillSequenceState.PreDrain:
+		
+		IF i_rLevel &lt; i_stCfg.rEmptyLevel THEN
+			
+			o_eState := EN_FillSequenceState.Filling;
+			
+		END_IF
+		
+	EN_FillSequenceState.Filling:
+		
+		IF i_rLevel &gt;= i_stCfg.rBatchLevel THEN
+			
+			o_eState := EN_FillSequenceState.Settling;
+			
+		END_IF
+		
+	EN_FillSequenceState.Settling:
+		
+		IF l_tonSettle.Q THEN
+			
+			o_eState := EN_FillSequenceState.Draining;
+			
+		END_IF
+		
+	EN_FillSequenceState.Draining:
+		
+		IF i_rLevel &lt; i_stCfg.rEmptyLevel THEN
+			
+			o_udiBatches	:= o_udiBatches + UDINT#1;
+			o_eState		:= EN_FillSequenceState.Done;
+			
+		END_IF
+		
+	EN_FillSequenceState.Held:
+		
+		// Back to the Held Step; Its Timers Start Again
+		IF l_rtResume.Q THEN
+			
+			o_eState := l_eResumeState;
+			
+		END_IF
+		
+	EN_FillSequenceState.Fault:
+		
+		// A Timeout Is A Past Event: One Reset Clears It Once the Signal and the Configuration Are Good
+		IF		l_rtReset.Q			AND
+				i_xLevelSignalOk	AND
+				l_xCfgValid			THEN
+			
+			o_eFault	:= EN_FillSequenceFault.None;
+			o_eState	:= EN_FillSequenceState.Idle;
+			
+		END_IF
+	
+ELSE
+	
+	// Unknown State: Go to the Safe State
+	o_eFault	:= EN_FillSequenceFault.UnknownState;
+	o_eState	:= EN_FillSequenceState.Fault;
+	
+END_CASE
+
+
+
+// --- Outputs Depend Only on the State ---
+
+o_xInletValve	:= o_eState = EN_FillSequenceState.Filling;
+o_xDrainValve	:=	(o_eState = EN_FillSequenceState.PreDrain)	OR
+					(o_eState = EN_FillSequenceState.Draining);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>1a948c03-3422-49a6-8533-fd3b4a9d44e5</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbSequence">
+                      <type>
+                        <derived name="FB_FillSequence" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Batch Fill Sequence of Tank T100</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stCfg">
+                      <type>
+                        <derived name="ST_FillSequenceCfg" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Levels, Settle Time and Step Timeouts</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStart">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start A Batch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHold">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold the Batch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xResume">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Resume the Held Batch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStop">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Batch</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Commands and the Call Only; the Sequence Writes the Valves ---
+
+fbSequence(
+	i_xStart			:= xStart,
+	i_xHold				:= xHold,
+	i_xResume			:= xResume,
+	i_xStop				:= xStop,
+	i_xReset			:= xReset,
+	i_rLevel			:= GVL_Io.g_rLevel,
+	i_xLevelSignalOk	:= GVL_Io.g_xLevelSignalOk,
+	i_stCfg				:= stCfg,
+	o_xInletValve		=&gt; GVL_Io.g_xInletValve,
+	o_xDrainValve		=&gt; GVL_Io.g_xDrainValve);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>cabb20c3-161e-495c-a154-d363c41ae36b</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Plant" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="rLevel">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulated Level (%), the Test May Write A Leftover Here</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tNow">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of This Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tLastCall">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time of the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rDeltaSeconds">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Seconds Since the Previous Call</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xFirstCall">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Previous Call Time Yet</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Simulation of Tank T100</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Plant Simulation of Tank T100 ---
+
+IF GVL_Sim.g_xEnable THEN
+	
+	tNow := TIME();
+	
+	IF xFirstCall THEN
+		
+		rDeltaSeconds	:= 0;
+		xFirstCall		:= FALSE;
+		
+	ELSE
+		
+		rDeltaSeconds := TIME_TO_REAL(tNow - tLastCall) / REAL#1000.0;
+		
+	END_IF
+	
+	tLastCall := tNow;
+	
+	// Inlet Fills, Drain Empties; A Blocked Path Changes Nothing
+	IF GVL_Io.g_xInletValve AND NOT GVL_Sim.g_xInjectNoInflow THEN
+		
+		rLevel := rLevel + (GVL_Sim.g_rFillRate * rDeltaSeconds);
+		
+	END_IF
+	
+	IF GVL_Io.g_xDrainValve AND NOT GVL_Sim.g_xInjectDrainBlocked THEN
+		
+		rLevel := rLevel - (GVL_Sim.g_rDrainRate * rDeltaSeconds);
+		
+	END_IF
+	
+	rLevel := LIMIT(REAL#0.0, rLevel, REAL#100.0);
+	
+	GVL_Io.g_rLevel			:= rLevel;
+	GVL_Io.g_xLevelSignalOk	:= NOT GVL_Sim.g_xInjectLevelSignalBad;
+	
+ELSE
+	
+	// Switched Off: No Time Jump When It Comes Back
+	xFirstCall := TRUE;
+	
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>02eec33c-133d-43fe-93d1-d9aaafed05f0</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="Standard, 3.5.18.0 (System)" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99074d67-4886-41df-8eda-fc4269194780</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>26f81cb7-7a7b-4e0d-b781-333c7c0256f9</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0001</Id>
+                  <Version>3.5.21.40</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bbacccaf-1d09-4dbe-ab71-de6f83225660</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLCWinNT" ObjectId="bbacccaf-1d09-4dbe-ab71-de6f83225660">
+          <Object Name="Application" ObjectId="26f81cb7-7a7b-4e0d-b781-333c7c0256f9">
+            <Object Name="EN_FillSequenceState" ObjectId="36202bae-f5f1-480d-bd2d-42113fd63cfd" />
+            <Object Name="FB_FillSequence" ObjectId="1a948c03-3422-49a6-8533-fd3b4a9d44e5" />
+            <Object Name="Library Manager" ObjectId="99074d67-4886-41df-8eda-fc4269194780" />
+            <Object Name="MainTask" ObjectId="74f516a5-6d00-42b1-ae09-53b65420a1c7" />
+            <Object Name="PRG_Main" ObjectId="cabb20c3-161e-495c-a154-d363c41ae36b" />
+            <Object Name="EN_FillSequenceFault" ObjectId="f29273f6-22a7-45d2-a756-c9cc326989ba" />
+            <Object Name="ST_FillSequenceCfg" ObjectId="59df668f-5410-43e0-8f13-d97e5414954d" />
+            <Object Name="GVL_Io" ObjectId="63210e1a-22e1-49b7-9292-7d526d55efbb" />
+            <Object Name="GVL_Sim" ObjectId="e0a8b0bf-0d69-4db7-84de-a6c126af3669" />
+            <Object Name="PRG_Plant" ObjectId="02eec33c-133d-43fe-93d1-d9aaafed05f0" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
