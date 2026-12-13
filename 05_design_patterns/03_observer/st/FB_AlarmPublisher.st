@@ -27,7 +27,7 @@ END_VAR
 
 VAR
 	
-	l_aiObservers	: ARRAY[EN_ObserverSlot.Slot1..EN_ObserverSlot.Slot4] OF I_AlarmObserver;	// Registered Observers
+	l_aitfObservers	: ARRAY[EN_ObserverSlot.Slot1..EN_ObserverSlot.Slot4] OF I_AlarmObserver;	// Registered Observers
 	l_axLast		: ARRAY[EN_AlarmIdx.LevelHigh..EN_AlarmIdx.EmergencyStop] OF BOOL;			// Conditions Already Published
 	l_eAlarm		: EN_AlarmIdx;																// Alarm Loop Variable
 	l_eSlot			: EN_ObserverSlot;															// Observer Slot Loop Variable
@@ -44,9 +44,9 @@ FOR l_eAlarm := EN_AlarmIdx.LevelHigh TO EN_AlarmIdx.EmergencyStop DO
 		// The Publisher Only Knows the Interface, Not Who Listens
 		FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 			
-			IF l_aiObservers[l_eSlot] <> UDINT#0 THEN
+			IF l_aitfObservers[l_eSlot] <> UDINT#0 THEN
 				
-				l_aiObservers[l_eSlot].OnAlarm(
+				l_aitfObservers[l_eSlot].OnAlarm(
 					i_eAlarm	:= l_eAlarm,
 					i_xActive	:= i_axAlarms[l_eAlarm]);
 				

@@ -501,7 +501,7 @@ Calculate := LIMIT(REAL#0.0, i_rGain * (i_rSetpoint - i_rActual), REAL#100.0);
               <pou name="FB_TemperatureController" pouType="functionBlock">
                 <interface>
                   <inputVars>
-                    <variable name="i_iStrategy">
+                    <variable name="i_itfStrategy">
                       <type>
                         <derived name="I_ControlStrategy" />
                       </type>
@@ -590,7 +590,7 @@ Calculate := LIMIT(REAL#0.0, i_rGain * (i_rSetpoint - i_rActual), REAL#100.0);
 l_rtReset(
 	CLK	:= i_xReset);
 
-IF i_iStrategy = UDINT#0 THEN
+IF i_itfStrategy = UDINT#0 THEN
 	
 	l_eCause := EN_ControllerFault.NoStrategy;
 	
@@ -625,7 +625,7 @@ IF o_eFault &lt;&gt; EN_ControllerFault.None THEN
 	
 ELSE
 	
-	o_rHeaterPower := i_iStrategy.Calculate(
+	o_rHeaterPower := i_itfStrategy.Calculate(
 		i_rSetpoint	:= i_rSetpoint,
 		i_rActual	:= i_rActual);
 	
@@ -698,7 +698,7 @@ END_IF
                         <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset the Controller Fault</xhtml>
                       </documentation>
                     </variable>
-                    <variable name="iStrategy">
+                    <variable name="itfStrategy">
                       <type>
                         <derived name="I_ControlStrategy" />
                       </type>
@@ -720,21 +720,21 @@ CASE eStrategy OF
 	
 	EN_ControlStrategy.OnOff:
 		
-		iStrategy := fbOnOff;
+		itfStrategy := fbOnOff;
 		
 	EN_ControlStrategy.Proportional:
 		
-		iStrategy := fbProportional;
+		itfStrategy := fbProportional;
 	
 ELSE
 	
 	// None Or An Unknown Selection: No Algorithm, the Controller Keeps the Heater Off
-	iStrategy := 0;
+	itfStrategy := 0;
 	
 END_CASE
 
 fbController(
-	i_iStrategy		:= iStrategy,
+	i_itfStrategy	:= itfStrategy,
 	i_rSetpoint		:= rSetpoint,
 	i_rActual		:= GVL_Io.g_rTankTemp,
 	i_xSignalOk		:= GVL_Io.g_xTankTempOk,

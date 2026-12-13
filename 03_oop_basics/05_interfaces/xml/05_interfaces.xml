@@ -556,7 +556,7 @@ IsRunning := l_xRunning;
                     <UINT />
                   </returnType>
                   <inOutVars>
-                    <variable name="io_aiDevices">
+                    <variable name="io_aitfDevices">
                       <type>
                         <array>
                           <dimension lower="EN_DeviceIdx.Conveyor" upper="EN_DeviceIdx.DosingPump" />
@@ -594,9 +594,9 @@ FN_CountRunning := 0;
 // The Function Knows Only the Interface, Not the FB Types
 FOR l_eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
 	
-	IF io_aiDevices[l_eDevice] &lt;&gt; UDINT#0 THEN
+	IF io_aitfDevices[l_eDevice] &lt;&gt; UDINT#0 THEN
 		
-		IF io_aiDevices[l_eDevice].IsRunning THEN
+		IF io_aitfDevices[l_eDevice].IsRunning THEN
 			
 			FN_CountRunning := FN_CountRunning + UINT#1;
 			
@@ -651,7 +651,7 @@ END_FOR
                         <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer Guard Door Closed</xhtml>
                       </documentation>
                     </variable>
-                    <variable name="aiDevices">
+                    <variable name="aitfDevices">
                       <type>
                         <array>
                           <dimension lower="EN_DeviceIdx.Conveyor" upper="EN_DeviceIdx.DosingPump" />
@@ -741,9 +741,9 @@ fbDosing();
 
 // --- An FB Instance Converts to Its Interface by Plain Assignment ---
 
-aiDevices[EN_DeviceIdx.Conveyor]	:= fbConveyor;
-aiDevices[EN_DeviceIdx.Mixer]		:= fbMixer;
-aiDevices[EN_DeviceIdx.DosingPump]	:= fbDosing;
+aitfDevices[EN_DeviceIdx.Conveyor]		:= fbConveyor;
+aitfDevices[EN_DeviceIdx.Mixer]			:= fbMixer;
+aitfDevices[EN_DeviceIdx.DosingPump]	:= fbDosing;
 
 rtStartAll(
 	CLK	:= xStartAll);
@@ -757,7 +757,7 @@ IF rtStartAll.Q THEN
 	
 	FOR eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
 		
-		IF NOT aiDevices[eDevice].Start() THEN
+		IF NOT aitfDevices[eDevice].Start() THEN
 			
 			uiRefused := uiRefused + UINT#1;
 			
@@ -771,14 +771,14 @@ IF rtStopAll.Q THEN
 	
 	FOR eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
 		
-		aiDevices[eDevice].Stop();
+		aitfDevices[eDevice].Stop();
 		
 	END_FOR
 	
 END_IF
 
 uiRunning := FN_CountRunning(
-	io_aiDevices	:= aiDevices);
+	io_aitfDevices	:= aitfDevices);
 </xhtml>
                   </ST>
                 </body>

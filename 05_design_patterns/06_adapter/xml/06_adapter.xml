@@ -994,7 +994,7 @@ HasFault := o_xFeedbackMissing OR o_xFeedbackStuck;
                         <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mixer M101 With Contactor</xhtml>
                       </documentation>
                     </variable>
-                    <variable name="aiMotors">
+                    <variable name="aitfMotors">
                       <type>
                         <array>
                           <dimension lower="EN_MotorIdx.FeedPump" upper="EN_MotorIdx.Mixer" />
@@ -1092,8 +1092,8 @@ HasFault := o_xFeedbackMissing OR o_xFeedbackStuck;
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
 // --- Station Code Uses Only I_Motor, the Adapter Hides the Control Word ---
 
-aiMotors[EN_MotorIdx.FeedPump]	:= fbFeedPump;
-aiMotors[EN_MotorIdx.Mixer]		:= fbMixer;
+aitfMotors[EN_MotorIdx.FeedPump]	:= fbFeedPump;
+aitfMotors[EN_MotorIdx.Mixer]		:= fbMixer;
 
 rtRun(
 	CLK	:= xRun);
@@ -1110,32 +1110,32 @@ uiFaulted	:= 0;
 
 FOR eMotor := EN_MotorIdx.FeedPump TO EN_MotorIdx.Mixer DO
 	
-	aiMotors[eMotor].SetSpeed(
+	aitfMotors[eMotor].SetSpeed(
 		i_rPercent	:= rSpeed);
 	
 	IF rtReset.Q THEN
 		
-		aiMotors[eMotor].Reset();
+		aitfMotors[eMotor].Reset();
 		
 	END_IF
 	
 	IF rtRun.Q THEN
 		
-		aiMotors[eMotor].Start();
+		aitfMotors[eMotor].Start();
 		
 	ELSIF ftRun.Q THEN
 		
-		aiMotors[eMotor].Stop();
+		aitfMotors[eMotor].Stop();
 		
 	END_IF
 	
-	IF aiMotors[eMotor].IsRunning THEN
+	IF aitfMotors[eMotor].IsRunning THEN
 		
 		uiRunning := uiRunning + UINT#1;
 		
 	END_IF
 	
-	IF aiMotors[eMotor].HasFault THEN
+	IF aitfMotors[eMotor].HasFault THEN
 		
 		uiFaulted := uiFaulted + UINT#1;
 		

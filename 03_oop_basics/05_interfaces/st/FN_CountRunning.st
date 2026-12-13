@@ -15,7 +15,7 @@ FUNCTION FN_CountRunning : UINT
 
 VAR_IN_OUT
 	
-	io_aiDevices	: ARRAY[EN_DeviceIdx.Conveyor..EN_DeviceIdx.DosingPump] OF I_Device;	// Devices to Check
+	io_aitfDevices	: ARRAY[EN_DeviceIdx.Conveyor..EN_DeviceIdx.DosingPump] OF I_Device;	// Devices to Check
 	
 END_VAR
 
@@ -33,9 +33,9 @@ FN_CountRunning := 0;
 // The Function Knows Only the Interface, Not the FB Types
 FOR l_eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
 	
-	IF io_aiDevices[l_eDevice] <> UDINT#0 THEN
+	IF io_aitfDevices[l_eDevice] <> UDINT#0 THEN
 		
-		IF io_aiDevices[l_eDevice].IsRunning THEN
+		IF io_aitfDevices[l_eDevice].IsRunning THEN
 			
 			FN_CountRunning := FN_CountRunning + UINT#1;
 			

@@ -111,10 +111,10 @@ Test plan:
 
 | Fault | Shown In | Trigger |
 | --- | --- | --- |
-| P101 drive fault | `aiMotors[FeedPump].HasFault` | `g_xInjectP101DriveFault` |
-| P101 not ready | `aiMotors[FeedPump].HasFault` | `g_xInjectP101NotReady` |
-| M101 feedback missing | `aiMotors[Mixer].HasFault` | `g_xInjectM101NoFeedback` |
-| M101 feedback stuck | `aiMotors[Mixer].HasFault` | `g_xInjectM101FeedbackStuck` |
+| P101 drive fault | `aitfMotors[FeedPump].HasFault` | `g_xInjectP101DriveFault` |
+| P101 not ready | `aitfMotors[FeedPump].HasFault` | `g_xInjectP101NotReady` |
+| M101 feedback missing | `aitfMotors[Mixer].HasFault` | `g_xInjectM101NoFeedback` |
+| M101 feedback stuck | `aitfMotors[Mixer].HasFault` | `g_xInjectM101FeedbackStuck` |
 
 No alarms and no states.
 

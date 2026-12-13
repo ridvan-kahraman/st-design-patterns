@@ -19,7 +19,7 @@ METHOD Unsubscribe
 
 VAR_INPUT
 	
-	i_iObserver	: I_AlarmObserver;	// Observer to Remove
+	i_itfObserver	: I_AlarmObserver;	// Observer to Remove
 	
 END_VAR
 
@@ -34,10 +34,11 @@ END_VAR
 
 FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 	
-	IF (i_iObserver <> UDINT#0) AND (l_aiObservers[l_eSlot] = i_iObserver) THEN
+	IF	(i_itfObserver <> UDINT#0)					AND
+		(l_aitfObservers[l_eSlot] = i_itfObserver)	THEN
 		
-		l_aiObservers[l_eSlot]	:= 0;
-		o_uiSubscribers			:= o_uiSubscribers - UINT#1;
+		l_aitfObservers[l_eSlot]	:= 0;
+		o_uiSubscribers				:= o_uiSubscribers - UINT#1;
 		
 	END_IF
 	

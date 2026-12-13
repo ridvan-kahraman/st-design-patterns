@@ -19,7 +19,7 @@ METHOD Subscribe : BOOL
 
 VAR_INPUT
 	
-	i_iObserver	: I_AlarmObserver;	// Observer to Register
+	i_itfObserver	: I_AlarmObserver;	// Observer to Register
 	
 END_VAR
 
@@ -37,12 +37,12 @@ END_VAR
 Subscribe	:= FALSE;
 l_xKnown	:= FALSE;
 
-IF i_iObserver <> UDINT#0 THEN
+IF i_itfObserver <> UDINT#0 THEN
 	
 	// Registering Twice Is Ignored
 	FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 		
-		IF l_aiObservers[l_eSlot] = i_iObserver THEN
+		IF l_aitfObservers[l_eSlot] = i_itfObserver THEN
 			
 			l_xKnown	:= TRUE;
 			Subscribe	:= TRUE;
@@ -54,11 +54,11 @@ IF i_iObserver <> UDINT#0 THEN
 	// Take the First Free Slot
 	FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 		
-		IF NOT Subscribe AND (l_aiObservers[l_eSlot] = UDINT#0) THEN
+		IF NOT Subscribe AND (l_aitfObservers[l_eSlot] = UDINT#0) THEN
 			
-			l_aiObservers[l_eSlot]	:= i_iObserver;
-			o_uiSubscribers			:= o_uiSubscribers + UINT#1;
-			Subscribe				:= TRUE;
+			l_aitfObservers[l_eSlot]	:= i_itfObserver;
+			o_uiSubscribers				:= o_uiSubscribers + UINT#1;
+			Subscribe					:= TRUE;
 			
 		END_IF
 		
@@ -76,7 +76,7 @@ IF Subscribe AND NOT l_xKnown THEN
 		
 		IF l_axLast[l_eAlarm] THEN
 			
-			i_iObserver.OnAlarm(
+			i_itfObserver.OnAlarm(
 				i_eAlarm	:= l_eAlarm,
 				i_xActive	:= TRUE);
 			

@@ -18,7 +18,7 @@ VAR
 	// Motors
 	fbFeedPump	: FB_VfdAdapter;												// Feed Pump P101 on the Legacy Drive
 	fbMixer		: FB_DirectStarter;												// Mixer M101 With Contactor
-	aiMotors	: ARRAY[EN_MotorIdx.FeedPump..EN_MotorIdx.Mixer] OF I_Motor;	// Both Motors Seen Through One Interface
+	aitfMotors	: ARRAY[EN_MotorIdx.FeedPump..EN_MotorIdx.Mixer] OF I_Motor;	// Both Motors Seen Through One Interface
 	eMotor		: EN_MotorIdx;													// Motor Loop Variable
 	uiRunning	: UINT;															// Motors Running
 	uiFaulted	: UINT;															// Motors With A Fault
@@ -36,8 +36,8 @@ END_VAR
 
 // --- Station Code Uses Only I_Motor, the Adapter Hides the Control Word ---
 
-aiMotors[EN_MotorIdx.FeedPump]	:= fbFeedPump;
-aiMotors[EN_MotorIdx.Mixer]		:= fbMixer;
+aitfMotors[EN_MotorIdx.FeedPump]	:= fbFeedPump;
+aitfMotors[EN_MotorIdx.Mixer]		:= fbMixer;
 
 rtRun(
 	CLK	:= xRun);
@@ -54,32 +54,32 @@ uiFaulted	:= 0;
 
 FOR eMotor := EN_MotorIdx.FeedPump TO EN_MotorIdx.Mixer DO
 	
-	aiMotors[eMotor].SetSpeed(
+	aitfMotors[eMotor].SetSpeed(
 		i_rPercent	:= rSpeed);
 	
 	IF rtReset.Q THEN
 		
-		aiMotors[eMotor].Reset();
+		aitfMotors[eMotor].Reset();
 		
 	END_IF
 	
 	IF rtRun.Q THEN
 		
-		aiMotors[eMotor].Start();
+		aitfMotors[eMotor].Start();
 		
 	ELSIF ftRun.Q THEN
 		
-		aiMotors[eMotor].Stop();
+		aitfMotors[eMotor].Stop();
 		
 	END_IF
 	
-	IF aiMotors[eMotor].IsRunning THEN
+	IF aitfMotors[eMotor].IsRunning THEN
 		
 		uiRunning := uiRunning + UINT#1;
 		
 	END_IF
 	
-	IF aiMotors[eMotor].HasFault THEN
+	IF aitfMotors[eMotor].HasFault THEN
 		
 		uiFaulted := uiFaulted + UINT#1;
 		

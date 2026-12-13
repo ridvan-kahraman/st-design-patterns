@@ -22,7 +22,7 @@ VAR
 	xDoorClosed	: BOOL;				// Mixer Guard Door Closed
 	
 	// Device List
-	aiDevices	: ARRAY[EN_DeviceIdx.Conveyor..EN_DeviceIdx.DosingPump] OF I_Device;	// Station Devices Seen Through the Interface
+	aitfDevices	: ARRAY[EN_DeviceIdx.Conveyor..EN_DeviceIdx.DosingPump] OF I_Device;	// Station Devices Seen Through the Interface
 	eDevice		: EN_DeviceIdx;															// Device Loop Variable
 	uiRunning	: UINT;																	// Devices Running
 	uiRefused	: UINT;																	// Devices That Refused to Start
@@ -49,9 +49,9 @@ fbDosing();
 
 // --- An FB Instance Converts to Its Interface by Plain Assignment ---
 
-aiDevices[EN_DeviceIdx.Conveyor]	:= fbConveyor;
-aiDevices[EN_DeviceIdx.Mixer]		:= fbMixer;
-aiDevices[EN_DeviceIdx.DosingPump]	:= fbDosing;
+aitfDevices[EN_DeviceIdx.Conveyor]		:= fbConveyor;
+aitfDevices[EN_DeviceIdx.Mixer]			:= fbMixer;
+aitfDevices[EN_DeviceIdx.DosingPump]	:= fbDosing;
 
 rtStartAll(
 	CLK	:= xStartAll);
@@ -65,7 +65,7 @@ IF rtStartAll.Q THEN
 	
 	FOR eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
 		
-		IF NOT aiDevices[eDevice].Start() THEN
+		IF NOT aitfDevices[eDevice].Start() THEN
 			
 			uiRefused := uiRefused + UINT#1;
 			
@@ -79,11 +79,11 @@ IF rtStopAll.Q THEN
 	
 	FOR eDevice := EN_DeviceIdx.Conveyor TO EN_DeviceIdx.DosingPump DO
 		
-		aiDevices[eDevice].Stop();
+		aitfDevices[eDevice].Stop();
 		
 	END_FOR
 	
 END_IF
 
 uiRunning := FN_CountRunning(
-	io_aiDevices	:= aiDevices);
+	io_aitfDevices	:= aitfDevices);

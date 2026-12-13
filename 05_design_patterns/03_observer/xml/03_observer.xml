@@ -322,7 +322,7 @@
                     </variable>
                   </outputVars>
                   <localVars>
-                    <variable name="l_aiObservers">
+                    <variable name="l_aitfObservers">
                       <type>
                         <array>
                           <dimension lower="EN_ObserverSlot.Slot1" upper="EN_ObserverSlot.Slot4" />
@@ -381,9 +381,9 @@ FOR l_eAlarm := EN_AlarmIdx.LevelHigh TO EN_AlarmIdx.EmergencyStop DO
 		// The Publisher Only Knows the Interface, Not Who Listens
 		FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 			
-			IF l_aiObservers[l_eSlot] &lt;&gt; UDINT#0 THEN
+			IF l_aitfObservers[l_eSlot] &lt;&gt; UDINT#0 THEN
 				
-				l_aiObservers[l_eSlot].OnAlarm(
+				l_aitfObservers[l_eSlot].OnAlarm(
 					i_eAlarm	:= l_eAlarm,
 					i_xActive	:= i_axAlarms[l_eAlarm]);
 				
@@ -407,7 +407,7 @@ END_FOR
                           <BOOL />
                         </returnType>
                         <inputVars>
-                          <variable name="i_iObserver">
+                          <variable name="i_itfObserver">
                             <type>
                               <derived name="I_AlarmObserver" />
                             </type>
@@ -454,12 +454,12 @@ END_FOR
 Subscribe	:= FALSE;
 l_xKnown	:= FALSE;
 
-IF i_iObserver &lt;&gt; UDINT#0 THEN
+IF i_itfObserver &lt;&gt; UDINT#0 THEN
 	
 	// Registering Twice Is Ignored
 	FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 		
-		IF l_aiObservers[l_eSlot] = i_iObserver THEN
+		IF l_aitfObservers[l_eSlot] = i_itfObserver THEN
 			
 			l_xKnown	:= TRUE;
 			Subscribe	:= TRUE;
@@ -471,11 +471,11 @@ IF i_iObserver &lt;&gt; UDINT#0 THEN
 	// Take the First Free Slot
 	FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 		
-		IF NOT Subscribe AND (l_aiObservers[l_eSlot] = UDINT#0) THEN
+		IF NOT Subscribe AND (l_aitfObservers[l_eSlot] = UDINT#0) THEN
 			
-			l_aiObservers[l_eSlot]	:= i_iObserver;
-			o_uiSubscribers			:= o_uiSubscribers + UINT#1;
-			Subscribe				:= TRUE;
+			l_aitfObservers[l_eSlot]	:= i_itfObserver;
+			o_uiSubscribers				:= o_uiSubscribers + UINT#1;
+			Subscribe					:= TRUE;
 			
 		END_IF
 		
@@ -493,7 +493,7 @@ IF Subscribe AND NOT l_xKnown THEN
 		
 		IF l_axLast[l_eAlarm] THEN
 			
-			i_iObserver.OnAlarm(
+			i_itfObserver.OnAlarm(
 				i_eAlarm	:= l_eAlarm,
 				i_xActive	:= TRUE);
 			
@@ -512,7 +512,7 @@ END_IF
                     <Method name="Unsubscribe" ObjectId="469042b5-b8ba-441a-8838-492ef8810eec">
                       <interface>
                         <inputVars>
-                          <variable name="i_iObserver">
+                          <variable name="i_itfObserver">
                             <type>
                               <derived name="I_AlarmObserver" />
                             </type>
@@ -542,10 +542,11 @@ END_IF
 
 FOR l_eSlot := EN_ObserverSlot.Slot1 TO EN_ObserverSlot.Slot4 DO
 	
-	IF (i_iObserver &lt;&gt; UDINT#0) AND (l_aiObservers[l_eSlot] = i_iObserver) THEN
+	IF	(i_itfObserver &lt;&gt; UDINT#0)					AND
+		(l_aitfObservers[l_eSlot] = i_itfObserver)	THEN
 		
-		l_aiObservers[l_eSlot]	:= 0;
-		o_uiSubscribers			:= o_uiSubscribers - UINT#1;
+		l_aitfObservers[l_eSlot]	:= 0;
+		o_uiSubscribers				:= o_uiSubscribers - UINT#1;
 		
 	END_IF
 	
@@ -952,7 +953,7 @@ o_udiTotal := o_udiTotal + UDINT#1;
 IF NOT xInitDone THEN
 	
 	fbPublisher.Subscribe(
-		i_iObserver	:= fbHorn);
+		i_itfObserver	:= fbHorn);
 	
 	xInitDone := TRUE;
 	
@@ -962,12 +963,12 @@ END_IF
 IF xLogEnabled AND NOT xLogSubscribed THEN
 	
 	xLogSubscribed := fbPublisher.Subscribe(
-		i_iObserver	:= fbEventLog);
+		i_itfObserver	:= fbEventLog);
 	
 ELSIF NOT xLogEnabled AND xLogSubscribed THEN
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbEventLog);
+		i_itfObserver	:= fbEventLog);
 	
 	xLogSubscribed := FALSE;
 	
@@ -982,26 +983,26 @@ rtLampsLeave(
 IF rtLampsJoin.Q THEN
 	
 	xLamp1Joined := fbPublisher.Subscribe(
-		i_iObserver	:= fbLamp1);
+		i_itfObserver	:= fbLamp1);
 	
 	xLamp2Joined := fbPublisher.Subscribe(
-		i_iObserver	:= fbLamp2);
+		i_itfObserver	:= fbLamp2);
 	
 	xLamp3Joined := fbPublisher.Subscribe(
-		i_iObserver	:= fbLamp3);
+		i_itfObserver	:= fbLamp3);
 	
 END_IF
 
 IF rtLampsLeave.Q THEN
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbLamp1);
+		i_itfObserver	:= fbLamp1);
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbLamp2);
+		i_itfObserver	:= fbLamp2);
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbLamp3);
+		i_itfObserver	:= fbLamp3);
 	
 END_IF
 

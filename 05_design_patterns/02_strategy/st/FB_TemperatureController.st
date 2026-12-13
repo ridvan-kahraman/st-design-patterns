@@ -21,11 +21,11 @@ FUNCTION_BLOCK FB_TemperatureController
 
 VAR_INPUT
 	
-	i_iStrategy	: I_ControlStrategy;	// Algorithm to Use
-	i_rSetpoint	: REAL;					// Temperature Setpoint (Degrees C)
-	i_rActual	: REAL;					// Measured Temperature (Degrees C)
-	i_xSignalOk	: BOOL;					// Temperature Signal In Range
-	i_xReset	: BOOL;					// Reset the Fault (Rising Edge)
+	i_itfStrategy	: I_ControlStrategy;	// Algorithm to Use
+	i_rSetpoint		: REAL;					// Temperature Setpoint (Degrees C)
+	i_rActual		: REAL;					// Measured Temperature (Degrees C)
+	i_xSignalOk		: BOOL;					// Temperature Signal In Range
+	i_xReset		: BOOL;					// Reset the Fault (Rising Edge)
 	
 END_VAR
 
@@ -49,7 +49,7 @@ END_VAR
 l_rtReset(
 	CLK	:= i_xReset);
 
-IF i_iStrategy = UDINT#0 THEN
+IF i_itfStrategy = UDINT#0 THEN
 	
 	l_eCause := EN_ControllerFault.NoStrategy;
 	
@@ -84,7 +84,7 @@ IF o_eFault <> EN_ControllerFault.None THEN
 	
 ELSE
 	
-	o_rHeaterPower := i_iStrategy.Calculate(
+	o_rHeaterPower := i_itfStrategy.Calculate(
 		i_rSetpoint	:= i_rSetpoint,
 		i_rActual	:= i_rActual);
 	

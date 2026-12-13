@@ -46,7 +46,7 @@ END_VAR
 IF NOT xInitDone THEN
 	
 	fbPublisher.Subscribe(
-		i_iObserver	:= fbHorn);
+		i_itfObserver	:= fbHorn);
 	
 	xInitDone := TRUE;
 	
@@ -56,12 +56,12 @@ END_IF
 IF xLogEnabled AND NOT xLogSubscribed THEN
 	
 	xLogSubscribed := fbPublisher.Subscribe(
-		i_iObserver	:= fbEventLog);
+		i_itfObserver	:= fbEventLog);
 	
 ELSIF NOT xLogEnabled AND xLogSubscribed THEN
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbEventLog);
+		i_itfObserver	:= fbEventLog);
 	
 	xLogSubscribed := FALSE;
 	
@@ -76,26 +76,26 @@ rtLampsLeave(
 IF rtLampsJoin.Q THEN
 	
 	xLamp1Joined := fbPublisher.Subscribe(
-		i_iObserver	:= fbLamp1);
+		i_itfObserver	:= fbLamp1);
 	
 	xLamp2Joined := fbPublisher.Subscribe(
-		i_iObserver	:= fbLamp2);
+		i_itfObserver	:= fbLamp2);
 	
 	xLamp3Joined := fbPublisher.Subscribe(
-		i_iObserver	:= fbLamp3);
+		i_itfObserver	:= fbLamp3);
 	
 END_IF
 
 IF rtLampsLeave.Q THEN
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbLamp1);
+		i_itfObserver	:= fbLamp1);
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbLamp2);
+		i_itfObserver	:= fbLamp2);
 	
 	fbPublisher.Unsubscribe(
-		i_iObserver	:= fbLamp3);
+		i_itfObserver	:= fbLamp3);
 	
 END_IF
 

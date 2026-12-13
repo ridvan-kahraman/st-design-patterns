@@ -24,7 +24,7 @@ VAR
 	eStrategy	: EN_ControlStrategy := EN_ControlStrategy.OnOff;	// Selected Algorithm
 	rSetpoint	: REAL := 60;										// Temperature Setpoint (Degrees C)
 	xReset		: BOOL;												// Reset the Controller Fault
-	iStrategy	: I_ControlStrategy;								// Active Algorithm
+	itfStrategy	: I_ControlStrategy;								// Active Algorithm
 	
 END_VAR
 
@@ -35,21 +35,21 @@ CASE eStrategy OF
 	
 	EN_ControlStrategy.OnOff:
 		
-		iStrategy := fbOnOff;
+		itfStrategy := fbOnOff;
 		
 	EN_ControlStrategy.Proportional:
 		
-		iStrategy := fbProportional;
+		itfStrategy := fbProportional;
 	
 ELSE
 	
 	// None Or An Unknown Selection: No Algorithm, the Controller Keeps the Heater Off
-	iStrategy := 0;
+	itfStrategy := 0;
 	
 END_CASE
 
 fbController(
-	i_iStrategy		:= iStrategy,
+	i_itfStrategy	:= itfStrategy,
 	i_rSetpoint		:= rSetpoint,
 	i_rActual		:= GVL_Io.g_rTankTemp,
 	i_xSignalOk		:= GVL_Io.g_xTankTempOk,
