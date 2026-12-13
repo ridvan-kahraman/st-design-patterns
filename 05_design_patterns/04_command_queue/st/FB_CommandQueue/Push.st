@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: Push
-* Project	: ST Design Patterns
-* Brief		: Add A Command at the End, FALSE If Full Or Refused
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: Push
+	Brief		: Add A Command at the End, FALSE If Full Or Refused
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Add A Command at the End, FALSE If Full Or Refused
 

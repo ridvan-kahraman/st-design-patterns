@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_CommandQueue
-* Project	: ST Design Patterns
-* Brief		: First In First Out Shift Queue of Commands
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_CommandQueue
+	Brief		: First In First Out Shift Queue of Commands
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// First In First Out Shift Queue of Commands
 

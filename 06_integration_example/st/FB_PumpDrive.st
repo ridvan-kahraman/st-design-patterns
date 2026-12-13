@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_PumpDrive
-* Project	: ST Design Patterns
-* Brief		: Pump With Speed Ramp, Overload Supervision and Hard Stop
-* Version	: v1.0.0
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_PumpDrive
+	Brief		: Pump With Speed Ramp, Overload Supervision and Hard Stop
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Pump With Speed Ramp, Overload Supervision and Hard Stop
 

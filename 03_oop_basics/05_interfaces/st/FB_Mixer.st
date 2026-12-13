@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_Mixer
-* Project	: ST Design Patterns
-* Brief		: Mixer With Guard Door
-* Version	: v1.0.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_Mixer
+	Brief		: Mixer With Guard Door
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Mixer With Guard Door
 

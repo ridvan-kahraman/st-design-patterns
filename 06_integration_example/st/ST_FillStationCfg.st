@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: ST_FillStationCfg
-* Project	: ST Design Patterns
-* Brief		: Configuration of the Fill Station
-* Version	: v1.0.0
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: ST_FillStationCfg
+	Brief		: Configuration of the Fill Station
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Configuration of the Fill Station
 

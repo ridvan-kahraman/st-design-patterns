@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: PRG_Plant
-* Project	: ST Design Patterns
-* Brief		: Plant Simulation of the End Switches
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: PRG_Plant
+	Brief		: Plant Simulation of the End Switches
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Plant Simulation of the End Switches
 

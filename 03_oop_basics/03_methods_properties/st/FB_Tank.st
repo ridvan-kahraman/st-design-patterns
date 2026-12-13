@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_Tank
-* Project	: ST Design Patterns
-* Brief		: Storage Tank With Methods and Properties
-* Version	: v1.0.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_Tank
+	Brief		: Storage Tank With Methods and Properties
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Storage Tank With Methods and Properties
 

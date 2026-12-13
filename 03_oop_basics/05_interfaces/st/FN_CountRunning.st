@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FN_CountRunning
-* Project	: ST Design Patterns
-* Brief		: Count Running Devices Through the Interface
-* Version	: v1.0.2
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FN_CountRunning
+	Brief		: Count Running Devices Through the Interface
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.2
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Count Running Devices Through the Interface
 

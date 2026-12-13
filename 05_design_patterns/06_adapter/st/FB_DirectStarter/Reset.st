@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: Reset
-* Project	: ST Design Patterns
-* Brief		: Clear the Fault While the Feedback Agrees With the Contactor
-* Version	: v1.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: Reset
+	Brief		: Clear the Fault While the Feedback Agrees With the Contactor
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Clear the Fault While the Feedback Agrees With the Contactor
 

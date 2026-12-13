@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_QueueSlot
-* Project	: ST Design Patterns
-* Brief		: Slots of the Command Ring Buffer
-* Version	: v1.0.0
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_QueueSlot
+	Brief		: Slots of the Command Ring Buffer
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Slots of the Command Ring Buffer
 

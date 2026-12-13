@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: Wash
-* Project	: ST Design Patterns
-* Brief		: Spray Detergent With Closed Drain for 2 s
-* Version	: v1.2.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: Wash
+	Brief		: Spray Detergent With Closed Drain for 2 s
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.2.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Spray Detergent With Closed Drain for 2 s
 

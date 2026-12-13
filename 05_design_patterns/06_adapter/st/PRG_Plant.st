@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: PRG_Plant
-* Project	: ST Design Patterns
-* Brief		: Plant Simulation of the Mixer Contactor and the Feed Pump Drive
-* Version	: v1.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: PRG_Plant
+	Brief		: Plant Simulation of the Mixer Contactor and the Feed Pump Drive
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Plant Simulation of the Mixer Contactor and the Feed Pump Drive
 

@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_DosingPump
-* Project	: ST Design Patterns
-* Brief		: Dosing Pump With Fixed Stroke Rate
-* Version	: v1.0.0
-* Date		: 2026-12-05
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_DosingPump
+	Brief		: Dosing Pump With Fixed Stroke Rate
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-05
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Dosing Pump With Fixed Stroke Rate
 

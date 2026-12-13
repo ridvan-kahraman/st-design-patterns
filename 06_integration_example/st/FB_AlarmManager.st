@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_AlarmManager
-* Project	: ST Design Patterns
-* Brief		: Alarm Table With Latch, Acknowledge and Priority List
-* Version	: v1.1.4
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_AlarmManager
+	Brief		: Alarm Table With Latch, Acknowledge and Priority List
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.4
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Alarm Table With Latch, Acknowledge and Priority List
 

@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_FillStationState
-* Project	: ST Design Patterns
-* Brief		: States of the Fill Station
-* Version	: v2.0.0
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_FillStationState
+	Brief		: States of the Fill Station
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v2.0.0
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// States of the Fill Station
 

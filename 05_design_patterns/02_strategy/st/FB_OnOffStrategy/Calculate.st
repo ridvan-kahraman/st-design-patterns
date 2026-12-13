@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: Calculate
-* Project	: ST Design Patterns
-* Brief		: Full Output Below the Band, Zero Above It
-* Version	: v1.0.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: Calculate
+	Brief		: Full Output Below the Band, Zero Above It
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Full Output Below the Band, Zero Above It
 

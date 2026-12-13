@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_FillSequence
-* Project	: ST Design Patterns
-* Brief		: Batch Fill Sequence: State Machine With Hold, Stop and Fault
-* Version	: v2.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_FillSequence
+	Brief		: Batch Fill Sequence: State Machine With Hold, Stop and Fault
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v2.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Batch Fill Sequence: State Machine With Hold, Stop and Fault
 

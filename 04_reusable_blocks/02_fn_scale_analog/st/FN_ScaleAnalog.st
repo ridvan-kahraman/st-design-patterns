@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FN_ScaleAnalog
-* Project	: ST Design Patterns
-* Brief		: Raw Analog Value to Engineering Units With Clamp
-* Version	: v1.1.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FN_ScaleAnalog
+	Brief		: Raw Analog Value to Engineering Units With Clamp
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Raw Analog Value to Engineering Units With Clamp
 

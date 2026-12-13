@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: ST_Command
-* Project	: ST Design Patterns
-* Brief		: One Queued Command
-* Version	: v1.0.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: ST_Command
+	Brief		: One Queued Command
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// One Queued Command
 

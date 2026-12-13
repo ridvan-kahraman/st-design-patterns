@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_PipeCleaning
-* Project	: ST Design Patterns
-* Brief		: Pipe Cleaning by Circulation
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_PipeCleaning
+	Brief		: Pipe Cleaning by Circulation
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Pipe Cleaning by Circulation
 

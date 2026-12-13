@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_FlowTotalizer
-* Project	: ST Design Patterns
-* Brief		: Flow Totalizer With Private State
-* Version	: v1.2.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_FlowTotalizer
+	Brief		: Flow Totalizer With Private State
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.2.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Flow Totalizer With Private State
 

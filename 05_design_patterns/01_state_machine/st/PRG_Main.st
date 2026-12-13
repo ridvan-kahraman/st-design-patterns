@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: PRG_Main
-* Project	: ST Design Patterns
-* Brief		: Main Program
-* Version	: v2.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: PRG_Main
+	Brief		: Main Program
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v2.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Main Program
 

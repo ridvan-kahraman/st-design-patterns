@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: Activate
-* Project	: ST Design Patterns
-* Brief		: Start the Pump at Its Set Speed
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: Activate
+	Brief		: Start the Pump at Its Set Speed
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Start the Pump at Its Set Speed
 

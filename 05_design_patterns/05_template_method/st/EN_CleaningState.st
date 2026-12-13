@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_CleaningState
-* Project	: ST Design Patterns
-* Brief		: States of A Cleaning Cycle
-* Version	: v2.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_CleaningState
+	Brief		: States of A Cleaning Cycle
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v2.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// States of A Cleaning Cycle
 

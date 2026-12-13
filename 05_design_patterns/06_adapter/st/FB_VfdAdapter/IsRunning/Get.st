@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: Get
-* Project	: ST Design Patterns
-* Brief		: Read Running Bit Without Fault Bit of the Status Word
-* Version	: v1.1.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: Get
+	Brief		: Read Running Bit Without Fault Bit of the Status Word
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Read Running Bit Without Fault Bit of the Status Word
 

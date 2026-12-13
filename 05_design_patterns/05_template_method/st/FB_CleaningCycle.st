@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_CleaningCycle
-* Project	: ST Design Patterns
-* Brief		: Fixed Cleaning Order, Steps Filled In by Derived FBs
-* Version	: v2.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_CleaningCycle
+	Brief		: Fixed Cleaning Order, Steps Filled In by Derived FBs
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v2.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Fixed Cleaning Order, Steps Filled In by Derived FBs
 

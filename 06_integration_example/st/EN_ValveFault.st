@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_ValveFault
-* Project	: ST Design Patterns
-* Brief		: Valve Fault Code
-* Version	: v1.1.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_ValveFault
+	Brief		: Valve Fault Code
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Valve Fault Code
 

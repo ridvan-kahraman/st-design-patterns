@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FinalRinse
-* Project	: ST Design Patterns
-* Brief		: Spray Water With Open Drain for 1 s
-* Version	: v1.2.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FinalRinse
+	Brief		: Spray Water With Open Drain for 1 s
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.2.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Spray Water With Open Drain for 1 s
 

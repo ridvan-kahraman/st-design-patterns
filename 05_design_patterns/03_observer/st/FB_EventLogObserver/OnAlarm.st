@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: OnAlarm
-* Project	: ST Design Patterns
-* Brief		: Add One Line to the Event Log
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: OnAlarm
+	Brief		: Add One Line to the Event Log
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Add One Line to the Event Log
 

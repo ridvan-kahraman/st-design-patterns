@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_AlarmClass
-* Project	: ST Design Patterns
-* Brief		: Alarm Priority Class
-* Version	: v1.0.2
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_AlarmClass
+	Brief		: Alarm Priority Class
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.2
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Alarm Priority Class
 

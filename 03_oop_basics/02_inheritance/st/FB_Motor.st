@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_Motor
-* Project	: ST Design Patterns
-* Brief		: Base Motor With Start Stop and Feedback Check
-* Version	: v1.2.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_Motor
+	Brief		: Base Motor With Start Stop and Feedback Check
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.2.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Base Motor With Start Stop and Feedback Check
 

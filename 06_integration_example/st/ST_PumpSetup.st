@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: ST_PumpSetup
-* Project	: ST Design Patterns
-* Brief		: Hardware Description of One Pump
-* Version	: v1.0.0
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: ST_PumpSetup
+	Brief		: Hardware Description of One Pump
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Hardware Description of One Pump
 

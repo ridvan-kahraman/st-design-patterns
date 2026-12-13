@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_AlarmIdx
-* Project	: ST Design Patterns
-* Brief		: Alarm Numbers, In the Order of the Alarm Table
-* Version	: v1.0.2
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_AlarmIdx
+	Brief		: Alarm Numbers, In the Order of the Alarm Table
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.2
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Alarm Numbers, In the Order of the Alarm Table
 

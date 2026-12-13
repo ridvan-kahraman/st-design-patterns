@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_AlarmIdx
-* Project	: ST Design Patterns
-* Brief		: Alarms of the Filling Station
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_AlarmIdx
+	Brief		: Alarms of the Filling Station
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Alarms of the Filling Station
 

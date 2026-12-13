@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_AgitatorMotor
-* Project	: ST Design Patterns
-* Brief		: Agitator Motor With Maximum Run Time
-* Version	: v1.0.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_AgitatorMotor
+	Brief		: Agitator Motor With Maximum Run Time
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Agitator Motor With Maximum Run Time
 

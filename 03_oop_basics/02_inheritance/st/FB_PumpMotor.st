@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_PumpMotor
-* Project	: ST Design Patterns
-* Brief		: Pump Motor With Speed and Dry Run Protection
-* Version	: v1.1.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_PumpMotor
+	Brief		: Pump Motor With Speed and Dry Run Protection
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.1.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Pump Motor With Speed and Dry Run Protection
 

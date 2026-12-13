@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: CanAccept
-* Project	: ST Design Patterns
-* Brief		: Check If A Delivery Fits Below the High Limit
-* Version	: v1.0.1
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: CanAccept
+	Brief		: Check If A Delivery Fits Below the High Limit
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.1
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Check If A Delivery Fits Below the High Limit
 

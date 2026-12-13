@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: EN_FillSequenceState
-* Project	: ST Design Patterns
-* Brief		: States of the Batch Fill Sequence
-* Version	: v2.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: EN_FillSequenceState
+	Brief		: States of the Batch Fill Sequence
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v2.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// States of the Batch Fill Sequence
 

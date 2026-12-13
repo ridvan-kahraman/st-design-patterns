@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: FB_ValveActuator
-* Project	: ST Design Patterns
-* Brief		: On Off Valve With Position Estimate and Optional End Switches
-* Version	: v1.2.0
-* Date		: 2026-12-06
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: FB_ValveActuator
+	Brief		: On Off Valve With Position Estimate and Optional End Switches
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.2.0
+	Date		: 2026-12-06
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// On Off Valve With Position Estimate and Optional End Switches
 

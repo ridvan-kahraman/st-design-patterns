@@ -1,12 +1,13 @@
-(*******************************************************************************
-* Name		: GVL_Io
-* Project	: ST Design Patterns
-* Brief		: Field Signals of the Filling Station
-* Version	: v1.0.0
-* Date		: 2026-12-07
-* Author	: Ridvan Kahraman
-* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
-*******************************************************************************)
+(*==============================================================================
+	Name		: GVL_Io
+	Brief		: Field Signals of the Filling Station
+--------------------------------------------------------------------------------
+	Project		: ST Design Patterns
+	Version		: v1.0.0
+	Date		: 2026-12-07
+	Author		: Ridvan Kahraman (github.com/ridvan-kahraman)
+	Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+==============================================================================*)
 
 /// Field Signals of the Filling Station
 
