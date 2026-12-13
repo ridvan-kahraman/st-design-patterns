@@ -41,7 +41,7 @@ Every project compiles with 0 errors and 0 warnings.
 
 Each project folder holds:
 
-- `<name>.project`: The CODESYS Project
+- `src/<name>.project`: The CODESYS Project
 - `DESIGN.md`: The Design Sheet: Scenario, Layers, Object List, IO List, States, Faults, Simulation and Test Plan, Design Decisions, Design Checks and Commissioning Checks
 - `st/`: Every Object Exported as a `.st` File, for Reading and Diffs
 - `xml/`: PLCopen XML Export
@@ -61,7 +61,7 @@ The other projects have no plant model: the operator variables in `PRG_Main` are
 
 ## Running An Example
 
-1. Open the `.project` file in CODESYS V3.5 SP21.
+1. Open the `.project` file in the `src/` folder in CODESYS V3.5 SP21.
 2. Build with `Build > Build` and check for 0 errors and 0 warnings.
 3. Go online with the simulation (`Online > Simulation`, then `Online > Login`) and start the application.
 4. Write the input variables of `PRG_Main` from the online view and watch the outputs.
