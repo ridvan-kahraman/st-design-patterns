@@ -3,7 +3,7 @@
 Structured Text examples for CODESYS V3.5, from a single device block up to object oriented design patterns. Every example belongs to the same small plant, a tank filling station with valves, pumps, a mixer and a heater, so the projects read like parts of one machine.
 
 > [!NOTE]
-> GitHub has no IEC 61131-3 Structured Text highlighting, so `.st` files are mapped to Pascal, its closest relative. The "Pascal" label on each repo means Structured Text.
+> GitHub has no IEC 61131-3 Structured Text highlighting, so `.st` files are mapped to Pascal, its closest relative. **The "Pascal" label on each repo means Structured Text.**
 
 All code is plain Structured Text. There are no visualizations and no graphical bodies, so every project can be read, diffed and reviewed as text.
 
