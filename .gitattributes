@@ -50,7 +50,7 @@
 *.docx      binary
 *.pptx      binary
 
-# ── Diff Behaviour ─────────────────────────────────────────────────
+# ── Diff Behavior ─────────────────────────────────────────────────
 # PLCopenXML Is Machine Output: Store It, but Don't Print It in git diff
 **/xml/*.xml    -diff
 
